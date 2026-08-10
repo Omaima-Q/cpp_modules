@@ -1,0 +1,18 @@
+# build artifacts
+*.o
+*.out
+
+# executables produced by each exercise's Makefile
+cpp00/*/megaphone
+cpp00/ex01/phonebook
+cpp00/ex02/account
+cpp01/ex00/zombie
+cpp01/ex01/horde
+cpp01/ex02/brain
+cpp01/ex03/violence
+cpp01/ex04/replace
+cpp01/ex05/harl
+cpp01/ex06/harlFilter
+
+# OS/editor cruft
+.DS_Store

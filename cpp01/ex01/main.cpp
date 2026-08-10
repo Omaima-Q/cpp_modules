@@ -5,7 +5,7 @@ Zombie* zombieHorde( int N, std::string name );
 
 int main( void )
 {
-	int const hordeSize = 5;
+	int const hordeSize = 10;
 
 	std::cout << "Summoning a horde of " << hordeSize << "..." << std::endl;
 	Zombie* horde = zombieHorde( hordeSize, "name");
