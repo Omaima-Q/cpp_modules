@@ -1,9 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*   FragTrap.cpp                                                           */
-/*   Module 03 - Exercise 02 : "Repetitive work"                            */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "FragTrap.hpp"
 
@@ -40,11 +34,6 @@ FragTrap::~FragTrap()
 {
 	std::cout << "FragTrap " << _name << " destructor called" << std::endl;
 }
-
-/* Note: FragTrap does NOT override attack() here - the subject only asks  */
-/* for different construction/destruction messages plus the new ability,   */
-/* so it simply reuses ClapTrap::attack() (which uses the inherited 30     */
-/* damage value, since that comes from the shared _attackDamage member).   */
 
 void FragTrap::highFivesGuys(void)
 {

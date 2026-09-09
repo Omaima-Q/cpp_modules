@@ -1,10 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*   ClapTrap.hpp                                                           */
-/*   Module 03 - Exercise 00 : "Aaaaand... OPEN!"                           */
-/*                                                                            */
-/* ************************************************************************** */
-
 #ifndef CLAPTRAP_HPP
 # define CLAPTRAP_HPP
 
@@ -20,14 +13,12 @@ class ClapTrap
 		unsigned int	_attackDamage;
 
 	public:
-		/* ---- Orthodox Canonical Form ---- */
-		ClapTrap();                                   // default constructor
-		ClapTrap(const std::string& name);            // parameterized constructor
-		ClapTrap(const ClapTrap& other);               // copy constructor
-		ClapTrap& operator=(const ClapTrap& other);    // copy assignment operator
-		~ClapTrap();                                   // destructor
+		ClapTrap();                                   
+		ClapTrap(const std::string& name);           
+		ClapTrap(const ClapTrap& other);         
+		ClapTrap& operator=(const ClapTrap& other); 
+		~ClapTrap();
 
-		/* ---- Member functions ---- */
 		void attack(const std::string& target);
 		void takeDamage(unsigned int amount);
 		void beRepaired(unsigned int amount);

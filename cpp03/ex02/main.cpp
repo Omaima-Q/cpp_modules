@@ -1,9 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*   main.cpp                                                               */
-/*   Module 03 - ex00 (ClapTrap) + ex01 (ScavTrap) + ex02 (FragTrap)        */
-/*                                                                            */
-/* ************************************************************************** */
 
 #include "ClapTrap.hpp"
 #include "ScavTrap.hpp"
@@ -133,9 +127,9 @@ int main()
 	std::cout << "\n===== TEST 15: polymorphism through a ClapTrap pointer (FragTrap) =====\n" << std::endl;
 	{
 		ClapTrap* poly = new FragTrap("PolyFrag");
-		poly->attack("a shadow"); // still ClapTrap::attack (FragTrap doesn't override it),
-		                          // but uses FragTrap's inherited _attackDamage = 30
-		delete poly;              // virtual destructor -> FragTrap dtor then ClapTrap dtor
+		poly->attack("a shadow");
+		                        
+		delete poly;
 	}
 
 	std::cout << "\n===== End of tests =====\n" << std::endl;
