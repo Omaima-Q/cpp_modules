@@ -16,3 +16,7 @@ cpp01/ex06/harlFilter
 
 # OS/editor cruft
 .DS_Store
+
+cpp04/*/animals
+*.pdf
+.vscode/
