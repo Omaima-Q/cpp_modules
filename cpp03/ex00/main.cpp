@@ -1,10 +1,3 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*   main.cpp                                                               */
-/*   Module 03 - Exercise 00 : "Aaaaand... OPEN!"                           */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "ClapTrap.hpp"
 
 int main()
@@ -15,22 +8,21 @@ int main()
 		cla.attack("a training dummy");
 		cla.beRepaired(5);
 	}
-	// cla goes out of scope here -> destructor called automatically
 
 	std::cout << "\n===== TEST 2: draining energy points (10 attacks) =====\n" << std::endl;
 	{
 		ClapTrap cla("CLA-2");
-		for (int i = 0; i < 11; i++) // 11th attack should fail: energy hits 0 after 10
+		for (int i = 0; i < 11; i++)
 			cla.attack("a wall");
 	}
 
 	std::cout << "\n===== TEST 3: taking lethal damage, then trying to act =====\n" << std::endl;
 	{
 		ClapTrap cla("CLA-3");
-		cla.takeDamage(15);  // more than 10 hit points -> should clamp to 0, not underflow
-		cla.attack("anything");   // should refuse: no hit points
-		cla.beRepaired(5);        // should refuse: no hit points
-		cla.takeDamage(3);        // should refuse: already destroyed
+		cla.takeDamage(15);
+		cla.attack("anything");
+		cla.beRepaired(5);
+		cla.takeDamage(3);
 	}
 
 	std::cout << "\n===== TEST 4: default constructor =====\n" << std::endl;
@@ -42,13 +34,13 @@ int main()
 	std::cout << "\n===== TEST 5: copy constructor and copy assignment =====\n" << std::endl;
 	{
 		ClapTrap original("Original");
-		original.takeDamage(4); // hit points now 6
+		original.takeDamage(4);
 
-		ClapTrap copy(original);       // copy constructor
-		copy.attack("copy-target");    // should reflect copied state (6 hp, 10 energy before this call)
+		ClapTrap copy(original);
+		copy.attack("copy-target");
 
 		ClapTrap another("Another");
-		another = original;            // copy assignment operator
+		another = original;
 		another.attack("assign-target");
 	}
 
