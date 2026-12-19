@@ -91,6 +91,30 @@ std::cerr << "Error!" << std::endl;   // error output
 
 Streams are **type-safe**: you can't pass the wrong `%` format, because the compiler picks the right `<<` for each type.
 
+### 💡 Why I used `std::string` instead of `char *`
+
+In this module we move away from C-style `char *` strings to `std::string`. Instead of
+handling individual characters by hand, you work with a high-level object that
+manages itself. `std::string` keeps the characters **and** the logic for managing them
+in a single object. That means **safer memory management**, **easy access to properties**
+like `length()`, and a more robust way to handle text through the Standard Library.
+It also shows several core OOP principles:
+
+* **Encapsulation:** `std::string` packages the text and its tools (like `.length()`) together.
+  The `.at()` method is a built-in safety feature: `s.at(9)` on a 5-letter string detects that the index
+  is out of bounds and throws an exception, instead of letting the program behave unpredictably.
+* **Automatic memory management:** the object allocates and frees its own memory, which avoids leaks and buffer overflows.
+* **Operator overloading:** natural operations like `+` to join strings and `==` to compare them.
+* **Safety:** its built-in methods access the content in a controlled way, unlike raw pointers.
+
+```cpp
+std::string s = "hello";
+s += " world";            // no strcat, no buffer size to worry about
+s.length();               // 11
+s == "hello world";       // true, no strcmp needed
+s.at(42);                 // throws std::out_of_range instead of reading random memory
+```
+
 ### 3. Classes and objects
 A **class** is a blueprint that groups **data** (attributes) and **functions** (member functions / methods) together.
 An **object** is one concrete thing built from that blueprint.

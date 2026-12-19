@@ -1,38 +1,67 @@
 # CPP Modules - 42 Abu Dhabi
 
-This repository contains my solutions for the C++ modules at 42 Abu Dhabi. 
-The goal of these exercises is to transition from Procedural Programming (C) 
-to Object-Oriented Programming (C++).
+This repository contains my solutions for the C++ modules at 42 Abu Dhabi.
+The goal of these exercises is to move from **procedural programming (C)** to
+**object-oriented programming (C++)**, one concept at a time.
 
-## 📂 Projects Overview
+Every module has its own README, which explains each exercise and the C++ concepts
+behind it, with examples and diagrams. 👉 Click a module name below.
 
-| Cpp00 | Name | Description | Key Concepts |
+## 📂 Modules Overview
+
+| Module | Topic | Exercises | Key Concepts |
 | :--- | :--- | :--- | :--- |
-| **ex00** | Megaphone | Basic I/O and strings | `std::cout`, `std::string` |
-| **ex01** | My Awesome PhoneBook | First class implementation | Class nesting, access specifiers |
-| **ex02** | The Job of Your Dreams | Log parsing | Static members, timestamps |
+| [**cpp00**](cpp00/README.md) | Namespaces, classes, member functions, stdio streams | Megaphone · PhoneBook · Account | `std::cout`, `std::string`, classes, `public` / `private`, `static` members |
+| [**cpp01**](cpp01/README.md) | Memory allocation, references, pointers to members, switch | Zombies · Brain · Weapons · Replace · Harl | Stack vs. heap, `new` / `delete`, references vs. pointers, file streams |
+| [**cpp02**](cpp02/README.md) | Ad-hoc polymorphism, operator overloading, Orthodox Canonical Form | Fixed-point class · BSP | Canonical form, operator overloading, fixed-point numbers |
+| [**cpp03**](cpp03/README.md) | Inheritance | ClapTrap · ScavTrap · FragTrap | Inheritance, `protected`, construction / destruction order |
+| [**cpp04**](cpp04/README.md) | Subtype polymorphism, abstract classes, interfaces | Animals · Brain · Abstract animal | `virtual`, vtable, deep copy, pure virtual functions |
+| [**cpp05**](cpp05/README.md) | Repetition and exceptions | Bureaucrat · Forms · Intern | `try` / `throw` / `catch`, custom exceptions, factory |
+| [**cpp06**](cpp06/README.md) | C++ casts | Scalar converter · Serializer · Identify | `static_cast`, `reinterpret_cast`, `dynamic_cast`, `uintptr_t` |
 
-### 💡 Key Concept: `std::string`
+## 🧭 How the concepts build on each other
 
-Why i used `std::string` in this module, we move away from C-style `char *` strings to `std::string`. Instead of dealing with individual characters manually, you are working with a high-level object that manages itself. I used `std::string` because it provides an abstraction for text. It encapsulates the character data and the logic for managing it into a single object. This allows for **safer memory management**, **easier access to string properties** like `length()`, and a more robust way to handle data through the Standard Template Library (STL).This introduces several core OOP principles:
+```mermaid
+flowchart LR
+    A["cpp00<br/>classes & objects"] --> B["cpp01<br/>memory & references"]
+    B --> C["cpp02<br/>canonical form &<br/>operator overloading"]
+    C --> D["cpp03<br/>inheritance"]
+    D --> E["cpp04<br/>polymorphism &<br/>abstract classes"]
+    E --> F["cpp05<br/>exceptions"]
+    E --> G["cpp06<br/>casts"]
+```
 
-* **Encapsulation:** `std::string` is an object that packages both text data and management tools (like `.length()`) together. The `.at()` method: This is a built-in safety feature. If you try to access the 10th character of a 5-letter string using s.at(9), the string object will detect that you are out of bounds and stop the program safely with an error (exception) rather than allowing the program to behave unpredictably.
-* **Auto-Memory Management:** The object handles its own memory allocation and deallocation dynamically, reducing leaks and buffer overflows.
-* **Operator Overloading:** Allows natural operations like `+` for concatenation and `==` for comparison.
-* **Safety:** Built-in methods provide structured ways to access content safely compared to raw pointers.
+## 📁 Repository Structure
 
----
+```
+cpp_modules/
+├── README.md          ← you are here
+├── cpp00/
+│   ├── README.md      ← explanations for this module
+│   ├── ex00/          ← each exercise: sources + Makefile
+│   ├── ex01/
+│   └── ex02/
+├── cpp01/
+│   └── ...
+└── cpp06/
+```
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
-Each exercise contains its own **Makefile**. To run the PhoneBook (ex01):
+Each exercise has its own **Makefile** with the standard rules:
+
+| Rule | What it does |
+| :--- | :--- |
+| `make` | compile the program |
+| `make clean` | remove object files (`.o`) |
+| `make fclean` | remove object files **and** the program |
+| `make re` | `fclean` then `make` |
 
 ```bash
-# Navigate to the exercise
+# Example: the PhoneBook
 cd cpp00/ex01
-
-# Compile
 make
-
-# Run
 ./phonebook
+```
+
+Everything compiles with `c++ -Wall -Wextra -Werror -std=c++98`.
