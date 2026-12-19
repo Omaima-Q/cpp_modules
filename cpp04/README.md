@@ -53,6 +53,154 @@ the copy constructor, deep copy with assignment (including self-assignment), `Br
 
 ---
 
+## 📘 Concepts explained
+
+### 1. What is polymorphism?
+**Poly** = many, **morph** = forms. **One interface, many behaviours.**
+You write code against the base class (`Animal`), and each real object (`Dog`, `Cat`) responds in its own way.
+
+```cpp
+const Animal* zoo[3] = { new Dog(), new Cat(), new Dog() };
+for (int i = 0; i < 3; i++)
+    zoo[i]->makeSound();       // Woof! Woof!   Meow~   Woof! Woof!
+```
+The loop doesn't know or care which animal it holds. Adding a `Cow` later doesn't change this loop.
+
+C++ has two kinds:
+| | Ad-hoc / static (cpp02) | Subtype / dynamic (cpp04) |
+| :--- | :--- | :--- |
+| How | function & operator **overloading** | `virtual` functions + inheritance |
+| Decided | at **compile time** | at **run time** |
+| Example | `Fixed(int)` vs `Fixed(float)` | `animal->makeSound()` |
+
+### 2. The class hierarchy
+
+```mermaid
+classDiagram
+    Animal <|-- Dog
+    Animal <|-- Cat
+    Dog *-- Brain : owns
+    Cat *-- Brain : owns
+    WrongAnimal <|-- WrongCat
+    class Animal {
+        #string type
+        +getType() string
+        +makeSound() virtual
+        +~Animal() virtual
+    }
+    class Dog {
+        -Brain* brain
+        +makeSound()
+    }
+    class Cat {
+        -Brain* brain
+        +makeSound()
+    }
+    class Brain {
+        -string ideas[100]
+    }
+    class WrongAnimal {
+        +makeSound()  NOT virtual
+    }
+    class WrongCat {
+        +makeSound()  hides
+    }
+```
+
+### 3. How `virtual` works: the vtable
+When a class has a `virtual` function, the compiler gives it a **virtual table** (vtable): a hidden array of function pointers.
+Each object stores a hidden pointer (the **vptr**) to its class's vtable. Calling a virtual function means following that pointer.
+
+```
+ Animal* a = new Cat();
+
+  a ──►┌────────────────┐        Cat's vtable
+       │ vptr ──────────┼──────► ┌─────────────────────────────┐
+       │ type = "Cat"   │        │ makeSound  → Cat::makeSound │
+       │ brain ─────────┼──┐     │ destructor → Cat::~Cat      │
+       └────────────────┘  │     └─────────────────────────────┘
+                           ▼
+                     ┌───────────┐
+                     │ Brain     │  (on the heap)
+                     └───────────┘
+
+ a->makeSound();   →  a->vptr->makeSound()  →  Cat::makeSound()  ✅
+```
+For a **non-virtual** function there's no lookup: the compiler sees `WrongAnimal*` and calls `WrongAnimal::makeSound()` directly.
+
+### 4. Overriding vs. hiding (`Animal` vs. `WrongAnimal`)
+```cpp
+const WrongAnimal* w = new WrongCat();
+w->makeSound();          // "* wrong generic animal noise *", not the cat sound ❌
+```
+`WrongCat::makeSound()` has the same name, but because the base version isn't `virtual`, it only **hides** the base version. It's used when you call it on a `WrongCat` directly, never through a `WrongAnimal*`.
+
+### 5. Why the destructor must be virtual
+```cpp
+Animal* a = new Dog();
+delete a;
+```
+| `~Animal()` is… | What runs | Result |
+| :--- | :--- | :--- |
+| `virtual` | `~Dog()` → `~Animal()` | ✅ Brain deleted, no leak |
+| not virtual | `~Animal()` only | ❌ `~Dog()` never runs → Brain leaks (undefined behaviour) |
+
+### 6. Shallow copy vs. deep copy
+A `Dog` owns a `Brain*`. The copy the compiler generates would copy **the pointer**, not the brain:
+
+```
+ SHALLOW (default, ❌)                    DEEP (ours, ✅)
+ ┌────────┐                               ┌────────┐      ┌─────────┐
+ │ dog1   │──┐                            │ dog1   │────► │ Brain A │
+ └────────┘  │    ┌─────────┐             └────────┘      └─────────┘
+             ├──► │ Brain   │
+ ┌────────┐  │    └─────────┘             ┌────────┐      ┌─────────┐
+ │ dog2   │──┘                            │ dog2   │────► │ Brain B │ (copy of A's ideas)
+ └────────┘                               └────────┘      └─────────┘
+ • change dog2's idea → dog1 changes too    • fully independent
+ • both destructors delete it → double free • each deletes its own Brain
+```
+```cpp
+Dog::Dog(const Dog& other)
+    : Animal(other), brain(new Brain(*other.brain)) {}   // a NEW brain, copied from the other one
+
+Dog& Dog::operator=(const Dog& other) {
+    if (this != &other) {
+        Animal::operator=(other);
+        *brain = *other.brain;      // copy the CONTENTS into our existing brain
+    }
+    return *this;
+}
+```
+> **Rule of Three:** if a class needs a custom destructor (because it owns a resource), it almost certainly needs a custom copy constructor and copy assignment operator too.
+
+### 7. Abstract classes and pure virtual functions
+```cpp
+class AAnimal {
+public:
+    virtual void makeSound() const = 0;   // "= 0" → pure virtual: no implementation
+};
+AAnimal a;                 // ❌ compile error: abstract class
+AAnimal* p = new Dog();    // ✅ pointers and references are fine
+```
+- A class with **at least one** pure virtual function is **abstract**, so it can't be instantiated.
+- It describes *what* every animal can do, without saying *how*. That makes sense, because there's no such thing as a "generic animal sound".
+- A derived class that doesn't implement every pure virtual function stays abstract.
+
+### 8. Interfaces
+C++98 has no `interface` keyword. An **interface** is a class with **only** pure virtual functions (plus a virtual destructor):
+```cpp
+class ICharacter {
+public:
+    virtual ~ICharacter() {}
+    virtual std::string const& getName() const = 0;
+    virtual void use(int idx, ICharacter& target) = 0;
+};
+```
+It's a pure **contract**: "anything that is an `ICharacter` provides these functions." (This is cpp04's ex03, which isn't in this repo.)
+
+---
+
 ### 💡 `virtual` in one table
 
 | | `virtual` method | non-`virtual` method |

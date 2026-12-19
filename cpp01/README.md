@@ -80,6 +80,150 @@ This is unacceptable! I want to speak to the manager now.
 
 ---
 
+## 📘 Concepts explained
+
+### 1. Stack vs. heap
+A program has two main places to keep objects:
+
+```
+ High addresses
+ ┌──────────────────────────┐
+ │          STACK           │  local variables: Zombie zombie("Mary");
+ │  (grows down ↓)          │  • created when the function starts
+ │                          │  • destroyed AUTOMATICALLY when it returns
+ ├──────────────────────────┤
+ │            ↓             │
+ │                          │
+ │            ↑             │
+ ├──────────────────────────┤
+ │           HEAP           │  new Zombie("Sally")
+ │  (grows up ↑)            │  • lives until YOU call delete
+ │                          │  • forgetting delete = memory leak
+ └──────────────────────────┘
+ Low addresses
+```
+
+```cpp
+void randomChump(std::string name) {
+    Zombie zombie(name);          // STACK
+    zombie.announce();
+}                                 // ← destructor runs automatically here
+
+Zombie* newZombie(std::string name) {
+    return new Zombie(name);      // HEAP: survives after the function returns
+}
+// caller:
+Zombie* z = newZombie("Sally");
+z->announce();
+delete z;                         // ← YOU must do this, or it leaks
+```
+
+**How to choose:**
+| Use the stack when… | Use the heap when… |
+| :--- | :--- |
+| the object is only needed inside the current scope | the object must **outlive** the function that creates it |
+| the size is known at compile time | the size is only known at run time (e.g. `new Zombie[N]`) |
+
+> ⚠️ Never return a pointer to a stack object. It's destroyed when the function returns, so the pointer **dangles**.
+
+### 2. `new` / `delete` vs. `malloc` / `free`
+| | `malloc` / `free` (C) | `new` / `delete` (C++) |
+| :--- | :--- | :--- |
+| Calls the constructor | ❌ | ✅ |
+| Calls the destructor | ❌ | ✅ |
+| Returns | `void*` (needs a cast) | the correct pointer type |
+| Arrays | `malloc(n * size)` | `new T[n]` … `delete[] p` |
+
+Always **match** them: `new` → `delete`, and `new[]` → `delete[]`. Mixing them is undefined behaviour.
+
+```cpp
+Zombie* horde = new Zombie[5];   // 5 constructors are called
+delete[] horde;                  // 5 destructors are called (plain delete would only call 1)
+```
+
+### 3. References vs. pointers
+A **reference** is an **alias**, another name for an object that already exists.
+A **pointer** is a variable that **holds an address**.
+
+```cpp
+std::string  str = "HI THIS IS BRAIN";
+std::string* ptr = &str;    // ptr stores the address of str
+std::string& ref = str;     // ref IS str, under another name
+```
+```
+          ┌────────────────────────┐
+ str ───► │ "HI THIS IS BRAIN"     │  address 0x7ff...a0
+ ref ───► │   (same object)        │
+          └────────────────────────┘
+                    ▲
+ ┌──────────────┐   │
+ │ ptr          │───┘   ptr is its own variable, holding 0x7ff...a0
+ │ 0x7ff...a0   │
+ └──────────────┘
+```
+
+| | Pointer `T*` | Reference `T&` |
+| :--- | :--- | :--- |
+| Can be NULL | ✅ | ❌ always refers to something |
+| Can point to something else later | ✅ | ❌ bound once, at creation |
+| Must be initialized | ❌ | ✅ |
+| Syntax to use it | `ptr->x`, `*ptr` | `ref.x` (like a normal variable) |
+
+**ex03 in one sentence:** `HumanA` *always* has a weapon → **reference**; `HumanB` *might not* have one → **pointer** (NULL = unarmed).
+
+### 4. Initialization lists
+A reference member (like `HumanA::_weapon`) or a `const` member **must** be set when the object is built, and assigning it inside the constructor body is too late. The **initialization list** solves this:
+```cpp
+HumanA::HumanA(std::string name, Weapon& weapon)
+    : _name(name), _weapon(weapon)    // ← initialization list: runs BEFORE the body
+{
+}
+```
+
+### 5. File streams
+```cpp
+#include <fstream>
+std::ifstream in("file.txt");          // read
+std::ofstream out("file.txt.replace"); // write (creates or overwrites the file)
+if (!in.is_open()) { /* error */ }
+
+std::stringstream buffer;
+buffer << in.rdbuf();                  // copy the whole file into the buffer
+std::string content = buffer.str();
+out << content;                        // write it out like std::cout
+```
+Streams close themselves automatically when they go out of scope, thanks to their destructor.
+
+### 6. Pointers to member functions
+A normal function pointer can't point to a member function, because a member function needs an object to run on (`this`).
+```cpp
+void (Harl::*f)(void) = &Harl::debug;   // f points to Harl's debug method
+Harl harl;
+(harl.*f)();       // call it on an object
+(this->*f)();      // or, inside the class, on the current object
+```
+That lets us replace a chain of `if`s with a lookup table:
+```
+ "DEBUG"   ──► &Harl::debug
+ "INFO"    ──► &Harl::info
+ "WARNING" ──► &Harl::warning
+ "ERROR"   ──► &Harl::error
+```
+
+### 7. `switch` fall-through
+Without `break`, execution **continues into the next case**:
+```cpp
+switch (level) {
+    case 0: debug();     // no break → keeps going
+    case 1: info();
+    case 2: warning();
+    case 3: error(); break;
+}
+// level = 2  →  warning(), error()
+```
+
+---
+
 ### 🚀 How to Compile & Run
 
 ```bash

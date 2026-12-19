@@ -55,6 +55,127 @@ We're given `Account.hpp`, `tests.cpp` and a log file, and must write
 
 ---
 
+## 📘 Concepts explained
+
+### 1. Namespaces and `std::`
+A **namespace** groups names together so they don't clash with names from other code.
+Everything in the C++ standard library lives in the namespace `std`.
+
+```cpp
+namespace bank {
+    int total = 0;
+}
+namespace game {
+    int total = 0;      // no clash: this is game::total, the other is bank::total
+}
+
+std::cout << bank::total;   // :: is the "scope resolution" operator
+```
+> `using namespace std;` is **forbidden** in the 42 C++ modules, so we always write `std::` explicitly.
+
+### 2. Streams: `std::cout`, `std::cin`, `std::cerr`
+C++ replaces `printf` / `scanf` with **streams**. The `<<` operator *sends* data into a stream, and `>>` *takes* data out of one.
+
+```cpp
+int age = 20;
+std::cout << "I am " << age << " years old" << std::endl;   // no %d: the type is known
+std::cin  >> age;                // reads one word / number
+std::getline(std::cin, line);    // reads a whole line (used in the PhoneBook)
+std::cerr << "Error!" << std::endl;   // error output
+```
+| C | C++ |
+| :--- | :--- |
+| `printf("%d\n", x);` | `std::cout << x << std::endl;` |
+| `scanf("%d", &x);` | `std::cin >> x;` |
+| `fprintf(stderr, ...)` | `std::cerr << ...` |
+
+Streams are **type-safe**: you can't pass the wrong `%` format, because the compiler picks the right `<<` for each type.
+
+### 3. Classes and objects
+A **class** is a blueprint that groups **data** (attributes) and **functions** (member functions / methods) together.
+An **object** is one concrete thing built from that blueprint.
+
+```cpp
+class Contact {                 // the blueprint
+private:
+    std::string firstName;      // data
+public:
+    void setFirstName(std::string s) { firstName = s; }   // behaviour
+    std::string getFirstName() const { return firstName; }
+};
+
+Contact a;                      // an object (an "instance")
+Contact b;                      // another one, with its own firstName
+a.setFirstName("Ana");
+```
+
+```
+   class Contact (blueprint)            objects in memory
+  ┌───────────────────────────┐       ┌──────────────────┐   ┌──────────────────┐
+  │ - firstName : string      │  ──►  │ a                │   │ b                │
+  │ + setFirstName()          │       │ firstName="Ana"  │   │ firstName=""     │
+  │ + getFirstName()          │       └──────────────────┘   └──────────────────┘
+  └───────────────────────────┘
+```
+
+### 4. Encapsulation: `public` vs `private`
+| Keyword | Who can access it |
+| :--- | :--- |
+| `public` | Everyone |
+| `private` | Only the class's own member functions |
+
+In the PhoneBook, all contact fields are `private`, so the outside world **must** go through setters and getters.
+That way the class controls its own data. For example, `addContact` checks that the phone number contains only digits *before* storing it, and nobody can bypass that check by writing `contact.phoneNumber = ...` directly.
+
+> `struct` and `class` are almost identical in C++. The only difference is that members of a `struct` are `public` by default and members of a `class` are `private` by default.
+
+### 5. Constructor and destructor
+- The **constructor** runs automatically when an object is **created**. It has the same name as the class and no return type.
+- The **destructor** runs automatically when the object is **destroyed**: at the end of its scope, or on `delete`. It's written `~ClassName()`.
+
+```cpp
+PhoneBook::PhoneBook() { currentIndex = 0; totalContacts = 0; }  // ready to use
+PhoneBook::~PhoneBook() {}                                       // cleanup goes here
+
+int main() {
+    PhoneBook book;      // ← constructor runs here
+    ...
+}                        // ← destructor runs here (book goes out of scope)
+```
+
+### 6. `const` member functions
+A `const` after the parameter list promises that the function **won't change the object**.
+```cpp
+std::string getFirstName() const;   // a getter only reads, so it's const
+```
+This lets you call it on a `const Contact&`, and the compiler refuses any attempt to modify a member inside it.
+
+### 7. `static` members (ex02)
+A normal attribute exists **once per object**. A `static` attribute exists **once for the whole class**, shared by every object.
+
+```
+             Account::_nbAccounts = 3          ◄── static: ONE copy, shared
+             Account::_totalAmount = 1053
+                    ▲      ▲      ▲
+   ┌────────────────┴┐ ┌───┴──────────┐ ┌┴───────────────┐
+   │ account 0       │ │ account 1    │ │ account 2      │
+   │ _amount = 42    │ │ _amount = 54 │ │ _amount = 957  │  ◄── normal: one per object
+   └─────────────────┘ └──────────────┘ └────────────────┘
+```
+```cpp
+// Account.cpp: a static attribute must be defined once, outside the class
+int Account::_nbAccounts = 0;
+
+Account::Account(int deposit) {
+    _accountIndex = _nbAccounts++;   // each new account increases the shared counter
+}
+
+Account::displayAccountsInfos();     // a static function is called on the class itself
+```
+A `static` member function has **no `this`**, so it can only use static members.
+
+---
+
 ### 🚀 How to Compile & Run
 
 ```bash
