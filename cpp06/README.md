@@ -100,6 +100,109 @@ identify(Base&): B
 
 ---
 
+## 📘 Concepts explained
+
+### 1. Implicit vs. explicit conversion
+```cpp
+int    i = 42;
+double d = i;        // implicit: safe "promotion", no information lost
+int    j = 3.99;     // implicit: compiles (maybe with a warning) → j = 3, the decimals are lost silently
+int    k = static_cast<int>(3.99);   // explicit: same result, but the intent is VISIBLE
+```
+An **explicit** cast tells both the compiler and the reader: "I know this conversion may lose data, and I mean it."
+
+### 2. Why not just use the C cast `(int)x`?
+A C-style cast quietly tries `static_cast`, `const_cast` and `reinterpret_cast` until one works. That means it can do something **dangerous** without any warning:
+```cpp
+const Data* p = ...;
+long  n = (long)p;        // C cast: turns a pointer into a number, silently
+Data* q = (Data*)p;       // C cast: also removes const, silently
+```
+C++ casts are **specific**, easy to **search for** (`grep static_cast`), and the compiler **refuses** a conversion the chosen cast isn't allowed to do.
+
+### 3. `static_cast` (ex00)
+For conversions **between related types** that the compiler can check:
+```cpp
+double d = 42.7;
+int    i = static_cast<int>(d);      // 42
+char   c = static_cast<char>(i);     // '*'
+float  f = static_cast<float>(d);    // 42.7f
+
+Base* b = new A;
+A*    a = static_cast<A*>(b);        // downcast with NO run-time check: you must be sure!
+```
+⚠️ A `static_cast` that's **out of range** (`static_cast<int>(1e20)`) is undefined behaviour. That's why ex00 checks the range first.
+
+### 4. `reinterpret_cast` (ex01)
+It reads **the same bits** as a completely unrelated type. Nothing is converted or checked:
+```
+ Data* ptr  = 0x16f27e8f0  ──reinterpret_cast──►  uintptr_t raw = 6159853808
+           (same 64 bits, just read as a number instead of an address)
+```
+```cpp
+uintptr_t raw  = reinterpret_cast<uintptr_t>(ptr);
+Data*     back = reinterpret_cast<Data*>(raw);   // back == ptr ✅
+```
+**Serialization** in general means turning an object into a form that can be stored or sent (bytes, text…) and **deserialization** turns it back. Here the "form" is just an integer.
+
+### 5. `dynamic_cast` (ex02)
+A **safe downcast**, checked **at run time** using RTTI (Run-Time Type Information):
+```mermaid
+classDiagram
+    Base <|-- A
+    Base <|-- B
+    Base <|-- C
+    class Base {
+        +~Base() virtual
+    }
+```
+```cpp
+Base* p = generate();                 // really an A, B or C, but which one?
+
+A* a = dynamic_cast<A*>(p);           // pointer version
+if (a != NULL) { /* it's an A */ }    // NULL if p isn't really an A
+
+try {
+    A& r = dynamic_cast<A&>(*p);      // reference version
+} catch (std::exception&) {           // throws std::bad_cast if it isn't an A
+}
+```
+- It **only works on polymorphic classes**, meaning classes with at least one `virtual` function. That's why `Base` has a virtual destructor: RTTI is stored next to the vtable.
+- It costs a little at run time, which `static_cast` doesn't.
+
+| Downcast `Base*` → `A*` | object really is an `A` | object is really a `B` |
+| :--- | :--- | :--- |
+| `static_cast` | ✅ works | ❌ wrong pointer, undefined behaviour |
+| `dynamic_cast` (pointer) | ✅ works | returns `NULL` |
+| `dynamic_cast` (reference) | ✅ works | throws `std::bad_cast` |
+
+### 6. `const_cast`
+The only cast that can add or remove `const`:
+```cpp
+void legacy(char* s);                  // an old C function that doesn't modify s
+const char* msg = "hi";
+legacy(const_cast<char*>(msg));        // OK only if legacy really doesn't write to it
+```
+Writing to an object that was **originally** declared `const` is still undefined behaviour.
+
+### 7. Upcast vs. downcast
+```
+        Base          ▲ upcast (A* → Base*): always safe, happens implicitly
+         │            │
+         A            ▼ downcast (Base* → A*): may be wrong → use dynamic_cast
+```
+
+### 8. Special floating-point values (ex00)
+`float` and `double` follow the IEEE 754 standard, which has special values:
+| Value | Meaning | How to get it | Property |
+| :--- | :--- | :--- | :--- |
+| `+inf` / `-inf` | infinity | `1.0 / 0.0`, overflow | larger / smaller than every other number |
+| `nan` | "Not a Number" | `0.0 / 0.0`, `sqrt(-1)` | **`nan != nan`** is true |
+
+That's why `char` and `int` print **impossible** for them: there's no integer that can represent infinity or NaN.
+
+---
+
 ### 🚀 How to Compile & Run
 
 Each exercise has its own **Makefile** (`all`, `clean`, `fclean`, `re`).

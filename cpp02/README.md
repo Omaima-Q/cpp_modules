@@ -91,6 +91,93 @@ point just inside near a vertex: true (expected true) -> OK
 
 ---
 
+## 📘 Concepts explained
+
+### 1. When is each canonical member called?
+```cpp
+Fixed a;            // Default constructor
+Fixed b(a);         // Copy constructor      (b is NEW, built from a)
+Fixed c = a;        // Copy constructor too! (c is NEW; this is not assignment)
+c = b;              // Copy assignment       (c ALREADY EXISTS, it gets b's value)
+void f(Fixed x);    // passing by value → copy constructor
+                    // end of scope → Destructor for each object
+```
+**Rule of thumb:** a *new* object being built is the **copy constructor**; an *existing* object being overwritten is the **assignment operator**.
+
+### 2. Why the copy assignment checks `this != &other` and returns `*this`
+```cpp
+Fixed& Fixed::operator=(const Fixed& other) {
+    if (this != &other)          // guards against self-assignment: a = a;
+        _value = other._value;
+    return *this;                // returns a reference so chaining works: a = b = c;
+}
+```
+- **Self-assignment check:** here it only saves work. In classes that own memory (see cpp04's `Brain`), skipping the check could free the data *before* copying it.
+- **Returning `Fixed&`:** `a = b = c` is read as `a = (b = c)`, so `(b = c)` has to give back `b`.
+
+### 3. Operator overloading
+**Ad-hoc polymorphism**: the same symbol (`+`, `<`, `<<`…) does different work depending on the types involved. An operator is just a function with a special name:
+```cpp
+a + b      ⟺   a.operator+(b)          // member function
+a < b      ⟺   a.operator<(b)
+std::cout << a   ⟺   operator<<(std::cout, a)   // non-member function
+```
+**Why is `operator<<` *not* a member?** For a member operator, the object on the **left** of the operator is `this`. In `std::cout << a`, the left side is `std::ostream`, which isn't our class, so it has to be a free function:
+```cpp
+std::ostream& operator<<(std::ostream& out, const Fixed& f) {
+    out << f.toFloat();
+    return out;              // returned so chaining works: std::cout << a << b << std::endl;
+}
+```
+
+### 4. Function overloading
+Several functions can share **the same name** as long as their **parameters differ**. The compiler picks one from the argument types:
+```cpp
+Fixed(void);            Fixed a;
+Fixed(const int n);     Fixed b(10);       // int constructor
+Fixed(const float f);   Fixed c(42.42f);   // float constructor
+```
+The same applies to `min`: there's one version for `Fixed&` and one for `const Fixed&`, so it works on both kinds of object.
+
+### 5. Pre- vs. post-increment
+```cpp
+Fixed& operator++();      // ++a : increments, returns ITSELF (reference)
+Fixed  operator++(int);   // a++ : the dummy int only tells the two versions apart
+```
+```cpp
+Fixed Fixed::operator++(int) {
+    Fixed old(*this);   // 1. save a copy
+    _value += 1;        // 2. change myself
+    return old;         // 3. return the OLD value (by value: old is a local variable)
+}
+```
+```
+a = 5   →   b = a++;   →   b = 5, a = 6
+a = 5   →   b = ++a;   →   b = 6, a = 6
+```
+
+### 6. Fixed-point in binary
+With 8 fractional bits, the number `10.5` is stored as `10.5 × 256 = 2688`:
+```
+            integer part (24 bits)            fraction (8 bits)
+ 2688 = 0000 0000 0000 0000 0000 1010  .  1000 0000
+                                  =10        =0.5 (128/256)
+```
+- **Fixed-point** = the dot is always in the same place. It's exact and fast, but has limited range and precision.
+- **Floating-point** (`float`) = the dot "floats". It has a huge range, but small rounding errors.
+
+### 7. `static` member functions
+`Fixed::min(a, b)` belongs to the class, not to one object, so it has no `this`. It's called as `Fixed::min(a, b)`.
+
+### 8. `const` attributes (ex03)
+`Point` has `Fixed const _x, _y;`. A `const` attribute can **only be set in the initialization list**:
+```cpp
+Point::Point(const float x, const float y) : _x(x), _y(y) {}
+```
+Copy assignment can't change `_x` / `_y`, so `Point::operator=` can't really copy anything. This is a known quirk of the exercise.
+
+---
+
 ### 🚀 How to Compile & Run
 
 ```bash
