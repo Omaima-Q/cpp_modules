@@ -133,17 +133,106 @@ A*    a = static_cast<A*>(b);        // downcast with NO run-time check: you mus
 ```
 ⚠️ A `static_cast` that's **out of range** (`static_cast<int>(1e20)`) is undefined behaviour. That's why ex00 checks the range first.
 
-### 4. `reinterpret_cast` (ex01)
-It reads **the same bits** as a completely unrelated type. Nothing is converted or checked:
+### 4. `reinterpret_cast` and `uintptr_t` (ex01)
+
+#### 4.1 A pointer is just a number
+Memory is a long row of numbered boxes (bytes). A **pointer** holds the **number of the box** where an object starts: its *address*.
+
 ```
- Data* ptr  = 0x16f27e8f0  ──reinterpret_cast──►  uintptr_t raw = 6159853808
-           (same 64 bits, just read as a number instead of an address)
+ address:   ...  0x16f27e8f0   0x16f27e8f8           0x16f27e910  ...
+                ┌─────────────┬─────────────────────┬─────────────┐
+ memory:        │ id = 42     │ name = "Marvin"     │ value = 4.2 │   ← the Data struct (40 bytes)
+                │ (+4 pad)    │ (std::string, 24 B) │             │
+                └─────────────┴─────────────────────┴─────────────┘
+                 ▲
+ Data* ptr = 0x16f27e8f0   (ptr only stores this number: where the struct STARTS)
 ```
+On a 64-bit machine an address is a 64-bit number, so a pointer is just **64 bits**. What makes it a pointer is its **type** (`Data*`), which tells the compiler "these bits are the address of a `Data`".
+
+#### 4.2 What "reinterpret" means
+**To reinterpret** = keep the **same bits**, but **read them as a different type**.
+`reinterpret_cast<uintptr_t>(ptr)` means: "take the 64 bits inside `ptr` and, from now on, treat them as a plain unsigned integer instead of an address."
+
+Compare this with `static_cast`, which **converts the value** and produces **different bits**:
+
+```
+ static_cast<int>(4.2)          → the VALUE is converted, the BITS change
+   double 4.2 : 0100 0000 0001 0000 1100 1100 ... (IEEE 754 encoding)
+   int    4   : 0000 0000 0000 0000 0000 0000 0000 0100
+
+ reinterpret_cast<uintptr_t>(ptr) → the BITS are copied as they are, only the TYPE changes
+   Data*     : 0000 ... 0001 0110 1111 0010 0111 1110 1000 1111 0000   (= 0x16f27e8f0)
+   uintptr_t : 0000 ... 0001 0110 1111 0010 0111 1110 1000 1111 0000   (= 6159853808)
+```
+`0x16f27e8f0` (hexadecimal) and `6159853808` (decimal) are **the same number** written in two bases. That's exactly what the program prints:
+```
+Original address:      0x16f27e8f0     ← std::cout prints a pointer in hex
+Serialized (uintptr_t): 6159853808     ← and an integer in decimal
+Deserialized address:  0x16f27e8f0     ← back to a pointer: identical
+```
+
+#### 4.3 Why only `reinterpret_cast` can do this
+A pointer and an integer are **unrelated types**. There's no "value conversion" between them, so `static_cast` refuses:
 ```cpp
-uintptr_t raw  = reinterpret_cast<uintptr_t>(ptr);
-Data*     back = reinterpret_cast<Data*>(raw);   // back == ptr ✅
+uintptr_t a = static_cast<uintptr_t>(ptr);       // ❌ compile error: invalid static_cast
+uintptr_t b = reinterpret_cast<uintptr_t>(ptr);  // ✅
+Data*     p = reinterpret_cast<Data*>(b);        // ✅ and back again
 ```
-**Serialization** in general means turning an object into a form that can be stored or sent (bytes, text…) and **deserialization** turns it back. Here the "form" is just an integer.
+`reinterpret_cast` is used for low-level work: pointer ↔ integer, or pointer to one type ↔ pointer to an unrelated type. **The compiler checks nothing**, so you're responsible for making sure the result makes sense.
+
+#### 4.4 Why `uintptr_t` and not `int` or `long`?
+The integer must be **big enough to hold every bit of an address**. Otherwise part of the address is cut off and the pointer you get back points somewhere else:
+
+```
+ Data* ptr            = 0x0000 0001 6F27 E8F0   (64 bits)
+ int   (32 bits)      =             6F27 E8F0   ← the top half is LOST ❌
+ back to Data*        = 0x0000 0000 6F27 E8F0   ← wrong address → crash / undefined behaviour
+ uintptr_t (64 bits)  = 0x0000 0001 6F27 E8F0   ← everything kept ✅
+```
+
+| Type | Size on a 64-bit Mac / Linux | Can always hold a pointer? |
+| :--- | :--- | :--- |
+| `int` | 32 bits | ❌ too small |
+| `long` | 64 bits | ⚠️ not guaranteed (64-bit Windows: `long` is 32 bits) |
+| `uintptr_t` | **as big as a pointer**, on every system | ✅ **this is its whole purpose** |
+
+**`uintptr_t`** = **u**nsigned **int**eger big enough to hold a **p**oin**t**e**r**. The standard guarantees:
+> converting a valid pointer to `uintptr_t` and back to the same pointer type gives a pointer **equal to the original**.
+
+Which is exactly what ex01 tests with `if (back == &data)`.
+
+- It's **unsigned** because addresses are never negative. (The signed version is `intptr_t`.)
+- It comes from **`<stdint.h>`**. The C++ header `<cstdint>` only exists since C++11, and we compile with `-std=c++98`.
+
+#### 4.5 What ex01 actually does
+```cpp
+Data data;                                         // 1. a real object, here on the stack
+data.id = 42; data.name = "Marvin"; data.value = 4.2;
+
+uintptr_t raw  = Serializer::serialize(&data);     // 2. address  → number
+Data*     back = Serializer::deserialize(raw);     // 3. number   → address
+
+back == &data      // true: the same address
+back->name         // "Marvin": we reach the ORIGINAL object through it
+```
+```
+  data ┌─────────────────┐ ◄──── &data  ─┐
+       │ id    = 42      │               │ serialize   ┌──────────────────┐
+       │ name  = Marvin  │               └───────────► │ raw = 6159853808 │
+       │ value = 4.2     │               ┌──────────── └──────────────────┘
+       └─────────────────┘ ◄──── back ───┘ deserialize
+```
+**Serialization** in general means turning something into a form that can be stored or sent (bytes, text, a number…), and **deserialization** turns it back.
+
+⚠️ Here **only the address** is serialized, **not the data itself**:
+- `raw` is only meaningful **inside this running program**. Saved to a file and read by another program, or by the same program later, it would point to nothing.
+- If `data` is destroyed, `back` becomes a **dangling pointer**, even though `raw` still "looks fine".
+- The struct isn't copied: changing `back->id` changes `data.id`, because they're the same object.
+
+💡 **Evaluation questions:**
+- *Why `reinterpret_cast`?* Pointer and integer are unrelated types. Only `reinterpret_cast` converts between them, and it does so without changing the bits.
+- *Why `uintptr_t`?* It's guaranteed to be large enough to hold a pointer, so the round-trip gives back exactly the same address. `int` could cut it.
+- *Is the `Data` copied?* No. Only its address goes through the integer.
 
 ### 5. `dynamic_cast` (ex02)
 A **safe downcast**, checked **at run time** using RTTI (Run-Time Type Information):
