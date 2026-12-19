@@ -1,12 +1,39 @@
-# CPP Module 00 - Namespaces, classes, member functions, stdio streams
+<div align="center">
 
-This is the first step from C to C++: replacing `printf` / `char *` with
-`std::cout` / `std::string`, and grouping data together with the functions
-that act on it inside **classes**.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🧱 CPP Module 00
 
-| Cpp00 | Name | Description | Key Concepts |
+### Namespaces, classes, member functions, stdio streams
+
+<p>
+  <img src="https://img.shields.io/badge/module-00-1f6feb?style=for-the-badge" alt="module 00"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-3-555555?style=for-the-badge" alt="exercises 3"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-classes-1f6feb?style=flat-square" alt="classes"/> <img src="https://img.shields.io/badge/-std%3A%3Astring-1f6feb?style=flat-square" alt="std::string"/> <img src="https://img.shields.io/badge/-static-1f6feb?style=flat-square" alt="static"/>
+</p>
+
+</div>
+
+> This is the first step from C to C++: replacing `printf` / `char *` with
+> `std::cout` / `std::string`, and grouping data together with the functions
+> that act on it inside **classes**.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | Megaphone | Prints its arguments in uppercase | `std::cout`, `std::string`, `std::toupper` |
 | **ex01** | My Awesome PhoneBook | Interactive phonebook holding up to 8 contacts | Classes, `private` / `public`, getters / setters, `std::getline`, `std::setw` |
@@ -16,7 +43,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - Megaphone
+## 🔹 ex00 · Megaphone
 
 - Prints every argument in uppercase, separated by spaces.
 - With no arguments it prints `* LOUD AND UNBEARABLE FEEDBACK NOISE *`.
@@ -28,7 +55,7 @@ SHHHHH... I THINK THE STUDENTS ARE ASLEEP...
 
 ---
 
-## ex01 - My Awesome PhoneBook
+## 🔹 ex01 · My Awesome PhoneBook
 
 Two classes:
 - **`Contact`**: first name, last name, nickname, phone number and darkest secret. All fields are **private** and only reachable through setters and `const` getters (encapsulation).
@@ -43,7 +70,7 @@ Commands:
 
 ---
 
-## ex02 - The Job Of Your Dreams
+## 🔹 ex02 · The Job Of Your Dreams
 
 We're given `Account.hpp`, `tests.cpp` and a log file, and must write
 `Account.cpp` so the program prints the same log (only the timestamps differ).
@@ -200,10 +227,26 @@ A `static` member function has **no `this`**, so it can only use static members.
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp00/ex00 && make && ./megaphone hello world
 cd cpp00/ex01 && make && ./phonebook
 cd cpp00/ex02 && make && ./bank
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%">&nbsp;</td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp01/README.md">cpp01 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>

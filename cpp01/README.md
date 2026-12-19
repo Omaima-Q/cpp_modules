@@ -1,12 +1,39 @@
-# CPP Module 01 - Memory allocation, pointers to members, references, switch
+<div align="center">
 
-This module covers **where objects live** (stack vs. heap), `new` / `delete`,
-the difference between **pointers and references**, file streams, and
-**pointers to member functions**.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🧠 CPP Module 01
 
-| Cpp01 | Name | Description | Key Concepts |
+### Memory allocation, pointers to members, references, switch
+
+<p>
+  <img src="https://img.shields.io/badge/module-01-8957e5?style=for-the-badge" alt="module 01"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-7-555555?style=for-the-badge" alt="exercises 7"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-new%2Fdelete-8957e5?style=flat-square" alt="new/delete"/> <img src="https://img.shields.io/badge/-references-8957e5?style=flat-square" alt="references"/> <img src="https://img.shields.io/badge/-fstream-8957e5?style=flat-square" alt="fstream"/>
+</p>
+
+</div>
+
+> This module covers **where objects live** (stack vs. heap), `new` / `delete`,
+> the difference between **pointers and references**, file streams, and
+> **pointers to member functions**.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | BraiiiiiiinnnzzzZ | Create zombies on the stack and on the heap | Stack vs. heap, `new` / `delete`, destructors |
 | **ex01** | Moar brainz! | Allocate a horde of N zombies in one go | `new[]` / `delete[]` |
@@ -20,7 +47,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - BraiiiiiiinnnzzzZ
+## 🔹 ex00 · BraiiiiiiinnnzzzZ
 
 | Function | Where the Zombie lives | Why |
 | :--- | :--- | :--- |
@@ -29,24 +56,24 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 The destructor prints a message, so you can see exactly **when** each zombie dies.
 
-## ex01 - Moar brainz!
+## 🔹 ex01 · Moar brainz!
 
 `zombieHorde(N, name)` allocates **all N zombies in one allocation** with `new Zombie[N]`.
 This calls the default constructor N times, then each zombie is named with `setName()`.
 The array must be freed with **`delete[]`**, not `delete`.
 
-## ex02 - HI THIS IS BRAIN
+## 🔹 ex02 · HI THIS IS BRAIN
 
 It prints the address and value of `string`, of `stringPTR` (a pointer) and of `stringREF` (a reference).
 All three addresses are identical: **a reference is just another name for the same object**.
 
-## ex03 - Unnecessary violence
+## 🔹 ex03 · Unnecessary violence
 
 - **`HumanA`** takes a weapon in its constructor and **always** has one, so it stores a **`Weapon&`**. A reference must be set at construction and can never be NULL.
 - **`HumanB`** can exist without a weapon, so it stores a **`Weapon*`**, which can be NULL, and `setWeapon()` assigns it later.
 - `Weapon::getType()` returns a `const std::string&`. Both humans refer to the weapon rather than copying it, so `club.setType(...)` changes what they attack with.
 
-## ex04 - Sed is for losers
+## 🔹 ex04 · Sed is for losers
 
 ```bash
 ./replace <filename> <s1> <s2>     # writes <filename>.replace
@@ -56,7 +83,7 @@ All three addresses are identical: **a reference is just another name for the sa
 - Handles errors: wrong number of arguments, empty `s1`, a file that can't be opened or read, and an output file that can't be created.
 - **`test.sh`** runs 7 automatic tests: normal replace, back-to-back matches, no match, empty `s1`, missing file, wrong argument count, and empty `s2`.
 
-## ex05 - Harl 2.0
+## 🔹 ex05 · Harl 2.0
 
 `complain(level)` looks the level up in a small table that pairs each name with a **pointer to a member function**:
 ```cpp
@@ -65,7 +92,7 @@ void (Harl::*action)(void);          // pointer to a Harl member function
 ```
 This avoids a chain of `if / else if`.
 
-## ex06 - Harl filter
+## 🔹 ex06 · Harl filter
 
 The level string becomes a number, which goes into a `switch` with **no `break`** between cases.
 Each case **falls through** to the next, so `WARNING` prints WARNING and ERROR.
@@ -224,7 +251,7 @@ switch (level) {
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp01/ex00 && make && ./zombie
@@ -235,3 +262,19 @@ cd cpp01/ex04 && make && ./replace test.txt zombie GHOST   # or: sh test.sh
 cd cpp01/ex05 && make && ./harl
 cd cpp01/ex06 && make && ./harlFilter DEBUG
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp00/README.md">⬅ cpp00</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp02/README.md">cpp02 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>
