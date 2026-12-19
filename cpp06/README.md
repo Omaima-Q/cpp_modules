@@ -1,12 +1,39 @@
-# CPP Module 06 - C++ Casts
+<div align="center">
 
-This module covers the **C++ cast operators**. C has a single `(type)value`
-cast; C++ splits it into separate casts, each with its own purpose and rules,
-so the intent of each conversion is visible in the code and checked by the compiler.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🔄 CPP Module 06
 
-| Cpp06 | Name | Description | Key Concepts |
+### C++ casts
+
+<p>
+  <img src="https://img.shields.io/badge/module-06-0598bc?style=for-the-badge" alt="module 06"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-3-555555?style=for-the-badge" alt="exercises 3"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-static__cast-0598bc?style=flat-square" alt="static_cast"/> <img src="https://img.shields.io/badge/-reinterpret__cast-0598bc?style=flat-square" alt="reinterpret_cast"/> <img src="https://img.shields.io/badge/-dynamic__cast-0598bc?style=flat-square" alt="dynamic_cast"/>
+</p>
+
+</div>
+
+> This module covers the **C++ cast operators**. C has a single `(type)value`
+> cast; C++ splits it into separate casts, each with its own purpose and rules,
+> so the intent of each conversion is visible in the code and checked by the compiler.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | Conversion of scalar types | Detect a literal's type and convert it to `char`, `int`, `float` and `double` | `static_cast`, `numeric_limits`, NaN / infinity |
 | **ex01** | Serialization | Turn a pointer into an integer and back | `reinterpret_cast`, `uintptr_t` |
@@ -16,7 +43,7 @@ All three exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - Conversion of scalar types
+## 🔹 ex00 · Conversion of scalar types
 
 `ScalarConverter::convert(literal)` takes a string written as a C++ literal,
 **detects its type**, converts it **explicitly** to the other three scalar types,
@@ -48,7 +75,7 @@ double: 42.0               double: nan
 
 ---
 
-## ex01 - Serialization
+## 🔹 ex01 · Serialization
 
 `Serializer::serialize(Data*)` turns a pointer into a `uintptr_t`, and
 `Serializer::deserialize(uintptr_t)` turns it back into a `Data*`.
@@ -69,7 +96,7 @@ Data through deserialized pointer: id=42, name=Marvin, value=4.2
 
 ---
 
-## ex02 - Identify real type
+## 🔹 ex02 · Identify real type
 
 `generate()` randomly creates an `A`, `B` or `C` (all derive from `Base`) and
 returns it as a `Base*`. `identify()` then finds the real type **without `typeid`**.
@@ -292,7 +319,7 @@ That's why `char` and `int` print **impossible** for them: there's no integer th
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 Each exercise has its own **Makefile** (`all`, `clean`, `fclean`, `re`).
 
@@ -301,3 +328,19 @@ cd cpp06/ex00 && make && ./convert 42
 cd cpp06/ex01 && make && ./serializer
 cd cpp06/ex02 && make && ./identify
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp05/README.md">⬅ cpp05</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%">&nbsp;</td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>

@@ -1,12 +1,39 @@
-# CPP Module 04 - Subtype polymorphism, abstract classes, interfaces
+<div align="center">
 
-This module covers **runtime polymorphism**: calling the right function through
-a base-class pointer. It also covers **deep copies** of objects that own memory,
-and **abstract classes**.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🐾 CPP Module 04
 
-| Cpp04 | Name | Description | Key Concepts |
+### Subtype polymorphism, abstract classes, interfaces
+
+<p>
+  <img src="https://img.shields.io/badge/module-04-2ea44f?style=for-the-badge" alt="module 04"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-3-555555?style=for-the-badge" alt="exercises 3"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-virtual-2ea44f?style=flat-square" alt="virtual"/> <img src="https://img.shields.io/badge/-deep%20copy-2ea44f?style=flat-square" alt="deep copy"/> <img src="https://img.shields.io/badge/-abstract%20class-2ea44f?style=flat-square" alt="abstract class"/>
+</p>
+
+</div>
+
+> This module covers **runtime polymorphism**: calling the right function through
+> a base-class pointer. It also covers **deep copies** of objects that own memory,
+> and **abstract classes**.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | Polymorphism | `Dog` and `Cat` make their own sound through an `Animal*` | `virtual` functions, `WrongAnimal` counter-example |
 | **ex01** | I don't want to set the world on fire | Each `Dog` / `Cat` owns a `Brain` on the heap | Deep copy, ownership, virtual destructor |
@@ -16,7 +43,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - Polymorphism
+## 🔹 ex00 · Polymorphism
 
 ```cpp
 const Animal* j = new Dog();
@@ -26,7 +53,7 @@ j->makeSound();     // "Woof! Woof!"  → Dog::makeSound runs
 - `Animal`'s destructor is **`virtual`**, so `delete` through an `Animal*` also runs the `Dog` / `Cat` destructor.
 - **`WrongAnimal` / `WrongCat`** are the counter-example: `makeSound()` is **not** virtual. Through a `WrongAnimal*`, a `WrongCat` makes the **WrongAnimal** sound. `WrongCat::makeSound` *hides* the base version instead of *overriding* it.
 
-## ex01 - I don't want to set the world on fire
+## 🔹 ex01 · I don't want to set the world on fire
 
 - `Brain` holds `std::string ideas[100]`.
 - `Dog` and `Cat` each **own** a `Brain*`: created with `new` in the constructor and freed with `delete` in the destructor.
@@ -38,7 +65,7 @@ j->makeSound();     // "Woof! Woof!"  → Dog::makeSound runs
   A *shallow* copy would copy only the pointer, so two dogs would share one brain and it would be deleted twice. With a deep copy, each dog gets **its own brain** containing the same ideas.
 - The test fills an array with half Dogs and half Cats, then deletes them all **through `Animal*`**. That only works without leaks because the destructor is virtual.
 
-## ex02 - Abstract class
+## 🔹 ex02 · Abstract class
 
 ```cpp
 virtual void makeSound() const = 0;   // pure virtual
@@ -210,10 +237,26 @@ It's a pure **contract**: "anything that is an `ICharacter` provides these funct
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp04/ex00 && make && ./animals
 cd cpp04/ex01 && make && ./animals
 cd cpp04/ex02 && make && ./animals
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp03/README.md">⬅ cpp03</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp05/README.md">cpp05 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>

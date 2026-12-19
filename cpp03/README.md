@@ -1,11 +1,38 @@
-# CPP Module 03 - Inheritance
+<div align="center">
 
-This module is about **inheritance**: a base robot, `ClapTrap`, and two derived
-robots, `ScavTrap` and `FragTrap`, that reuse its code and change some of it.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🤖 CPP Module 03
 
-| Cpp03 | Name | Description | Key Concepts |
+### Inheritance
+
+<p>
+  <img src="https://img.shields.io/badge/module-03-e5534b?style=for-the-badge" alt="module 03"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-3-555555?style=for-the-badge" alt="exercises 3"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-inheritance-e5534b?style=flat-square" alt="inheritance"/> <img src="https://img.shields.io/badge/-protected-e5534b?style=flat-square" alt="protected"/> <img src="https://img.shields.io/badge/-ctor%2Fdtor%20order-e5534b?style=flat-square" alt="ctor/dtor order"/>
+</p>
+
+</div>
+
+> This module is about **inheritance**: a base robot, `ClapTrap`, and two derived
+> robots, `ScavTrap` and `FragTrap`, that reuse its code and change some of it.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | Aaaaand... OPEN! | `ClapTrap`: attack, take damage, repair | Orthodox Canonical Form, game rules with `unsigned int` |
 | **ex01** | Serena, my love! | `ScavTrap` inherits from `ClapTrap` | Inheritance, `protected`, construction / destruction order, `virtual` |
@@ -15,7 +42,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - Aaaaand... OPEN!
+## 🔹 ex00 · Aaaaand... OPEN!
 
 | Stat | ClapTrap |
 | :--- | :--- |
@@ -27,7 +54,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 - A ClapTrap with **0 hit points or 0 energy points can't do anything**, and says why.
 - `takeDamage(amount)` stops at 0 instead of wrapping around. With `unsigned int`, `5 - 10` would become a huge number, so it checks `if (amount >= _hitPoints) _hitPoints = 0;`.
 
-## ex01 - Serena, my love!
+## 🔹 ex01 · Serena, my love!
 
 `class ScavTrap : public ClapTrap`
 - In `ClapTrap`, the attributes move from `private` to **`protected`**, so derived classes can set them.
@@ -36,7 +63,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 - `attack()` is overridden with a ScavTrap-specific message, and `guardGate()` is new.
 - `ClapTrap`'s destructor and `attack()` are **`virtual`**. Through a `ClapTrap*` pointing to a `ScavTrap`, the ScavTrap version of `attack()` runs, and `delete` runs both destructors.
 
-## ex02 - Repetitive work
+## 🔹 ex02 · Repetitive work
 
 `class FragTrap : public ClapTrap`: the same structure as ScavTrap, with different stats and `highFivesGuys()`.
 FragTrap does **not** override `attack()`. It uses `ClapTrap::attack` with its own damage value.
@@ -158,10 +185,26 @@ If a `DiamondTrap` inherited from **both** ScavTrap and FragTrap, it would conta
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp03/ex00 && make && ./claptrap
 cd cpp03/ex01 && make && ./claptrap
 cd cpp03/ex02 && make && ./claptrap
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp02/README.md">⬅ cpp02</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp04/README.md">cpp04 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>

@@ -1,12 +1,39 @@
-# CPP Module 05 - Repetition and exceptions
+<div align="center">
 
-This module covers **exceptions**: `try` / `catch`, and custom exception classes
-that inherit from `std::exception`. The setting is a bureaucracy where
-bureaucrats sign and execute forms, as long as their grade allows it.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🏛️ CPP Module 05
 
-| Cpp05 | Name | Description | Key Concepts |
+### Repetition and exceptions
+
+<p>
+  <img src="https://img.shields.io/badge/module-05-bf3989?style=for-the-badge" alt="module 05"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-4-555555?style=for-the-badge" alt="exercises 4"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-exceptions-bf3989?style=flat-square" alt="exceptions"/> <img src="https://img.shields.io/badge/-try%2Fcatch-bf3989?style=flat-square" alt="try/catch"/> <img src="https://img.shields.io/badge/-factory-bf3989?style=flat-square" alt="factory"/>
+</p>
+
+</div>
+
+> This module covers **exceptions**: `try` / `catch`, and custom exception classes
+> that inherit from `std::exception`. The setting is a bureaucracy where
+> bureaucrats sign and execute forms, as long as their grade allows it.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | Mommy, when I grow up, I want to be a bureaucrat! | `Bureaucrat` with a grade from 1 to 150 | Custom exceptions, `throw` / `try` / `catch`, `what()` |
 | **ex01** | Form up, maggots! | `Form` that a bureaucrat can sign | Exceptions between classes, `const` members |
@@ -25,7 +52,7 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
-## ex00 - Bureaucrat
+## 🔹 ex00 · Bureaucrat
 
 - `_name` is **`const`**, set once in the constructor. The default constructor is private, because a nameless bureaucrat makes no sense.
 - The exceptions are **nested classes** that inherit from `std::exception` and override:
@@ -35,14 +62,14 @@ All exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 - The constructor, `incrementGrade()` and `decrementGrade()` all throw when the grade would go out of range.
 - `operator<<` prints `<name>, bureaucrat grade <grade>.`
 
-## ex01 - Form
+## 🔹 ex01 · Form
 
 - `Form` has a `const` name, a `bool _signed`, and `const` grades for signing and executing. Invalid grades throw in the constructor.
 - `Form::beSigned(bureaucrat)` throws `GradeTooLowException` if the bureaucrat's grade is too low.
 - `Bureaucrat::signForm(form)` **catches** that exception and prints either
   `<bureaucrat> signed <form>` or `<bureaucrat> couldn't sign <form> because <reason>`.
 
-## ex02 - AForm and the concrete forms
+## 🔹 ex02 · AForm and the concrete forms
 
 `Form` becomes the **abstract** `AForm`. `execute()` is written **once** in the base class and does the checks:
 ```cpp
@@ -63,7 +90,7 @@ void AForm::execute(const Bureaucrat& executor) const {
 `Bureaucrat::executeForm(form)` catches any exception and prints either
 `<bureaucrat> executed <form>` or `<bureaucrat> couldn't execute <form> because <reason>`.
 
-## ex03 - Intern
+## 🔹 ex03 · Intern
 
 `Intern::makeForm(name, target)` returns a new `AForm*`, or `NULL` with an error message if the name is unknown.
 Instead of an if/else chain, it uses two matching tables:
@@ -188,7 +215,7 @@ The caller only deals with `AForm*`, and adding a new form only changes the Inte
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp05/ex00 && make && ./bureaucrat
@@ -196,3 +223,19 @@ cd cpp05/ex01 && make && ./form
 cd cpp05/ex02 && make && ./form
 cd cpp05/ex03 && make && ./intern
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp04/README.md">⬅ cpp04</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp06/README.md">cpp06 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>

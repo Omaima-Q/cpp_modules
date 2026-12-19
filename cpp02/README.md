@@ -1,12 +1,39 @@
-# CPP Module 02 - Ad-hoc polymorphism, operator overloading, Orthodox Canonical Form
+<div align="center">
 
-This module builds a **fixed-point number** class step by step. Along the way
-it introduces the **Orthodox Canonical Form**, which every class from now on must follow,
-and **operator overloading**.
+<sub><a href="../README.md">⬅ Back to all modules</a></sub>
 
-## 📂 Projects Overview
+# 🔢 CPP Module 02
 
-| Cpp02 | Name | Description | Key Concepts |
+### Ad-hoc polymorphism, operator overloading, Orthodox Canonical Form
+
+<p>
+  <img src="https://img.shields.io/badge/module-02-d29922?style=for-the-badge" alt="module 02"/>
+  <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge" alt="C++ 98"/>
+  <img src="https://img.shields.io/badge/exercises-4-555555?style=for-the-badge" alt="exercises 4"/>
+  <img src="https://img.shields.io/badge/status-complete-2ea44f?style=for-the-badge" alt="status complete"/>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/-operator%20overloading-d29922?style=flat-square" alt="operator overloading"/> <img src="https://img.shields.io/badge/-canonical%20form-d29922?style=flat-square" alt="canonical form"/> <img src="https://img.shields.io/badge/-fixed--point-d29922?style=flat-square" alt="fixed-point"/>
+</p>
+
+</div>
+
+> This module builds a **fixed-point number** class step by step. Along the way
+> it introduces the **Orthodox Canonical Form**, which every class from now on must follow,
+> and **operator overloading**.
+
+<div align="center">
+
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+
+</div>
+
+---
+
+## 📂 Exercises at a Glance
+
+| Exercise | Name | Description | Key Concepts |
 | :--- | :--- | :--- | :--- |
 | **ex00** | My First Class in Orthodox Canonical Form | A `Fixed` class with raw bits only | Default / copy constructor, copy assignment, destructor |
 | **ex01** | Towards a more useful fixed-point number class | Build from `int` / `float`, convert back | Bit shifting, `roundf`, `operator<<` |
@@ -46,14 +73,14 @@ The smallest step is therefore `1 / 256 = 0.00390625`.
 
 ---
 
-## ex00 - My First Class in Orthodox Canonical Form
+## 🔹 ex00 · My First Class in Orthodox Canonical Form
 `Fixed` holds an `int _value` and a `static const int _fracBits = 8`, with `getRawBits()` / `setRawBits()`.
 
-## ex01 - Towards a more useful fixed-point number class
+## 🔹 ex01 · Towards a more useful fixed-point number class
 Adds constructors from `int` and `float`, plus `toFloat()` / `toInt()`, and
 `operator<<` so `std::cout << fixed` prints its float value.
 
-## ex02 - Now we're talking
+## 🔹 ex02 · Now we're talking
 - **Comparison:** `>  <  >=  <=  ==  !=` compare the raw values directly.
 - **Arithmetic:** `+ -` work on the raw values; `* /` go through `toFloat()`.
 - **Increment / decrement** change the raw value by **1**, which is the smallest step (ε = 1/256):
@@ -72,7 +99,7 @@ $ ./fixed      # (constructor messages removed)
 10.1016
 ```
 
-## ex03 - BSP
+## 🔹 ex03 · BSP
 `bsp(a, b, c, point)` returns `true` only if `point` is **strictly inside** triangle `abc`.
 - `Point` stores two `Fixed const` coordinates (`_x`, `_y`), so a point can't change after it's built.
 - For each edge, a **cross product** tells which side of the edge the point is on.
@@ -178,7 +205,7 @@ Copy assignment can't change `_x` / `_y`, so `Point::operator=` can't really cop
 
 ---
 
-### 🚀 How to Compile & Run
+## 🚀 How to Compile & Run
 
 ```bash
 cd cpp02/ex00 && make && ./fixed
@@ -186,3 +213,19 @@ cd cpp02/ex01 && make && ./fixed
 cd cpp02/ex02 && make && ./fixed
 cd cpp02/ex03 && make && ./bsp
 ```
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="left" width="33%"><a href="../cpp01/README.md">⬅ cpp01</a></td>
+    <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
+    <td align="right" width="33%"><a href="../cpp03/README.md">cpp03 ➡</a></td>
+  </tr>
+</table>
+
+<sub>Made with ☕ at <b>42 Abu Dhabi</b></sub>
+
+</div>
