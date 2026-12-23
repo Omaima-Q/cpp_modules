@@ -7,7 +7,7 @@
 <p>
   <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++98"/>
   <img src="https://img.shields.io/badge/42-Abu%20Dhabi-000000?style=for-the-badge&logo=42&logoColor=white" alt="42 Abu Dhabi"/>
-  <img src="https://img.shields.io/badge/modules-7%20%2F%2010-2ea44f?style=for-the-badge" alt="Modules 7/10"/>
+  <img src="https://img.shields.io/badge/modules-8%20%2F%2010-2ea44f?style=for-the-badge" alt="Modules 8/10"/>
   <img src="https://img.shields.io/badge/flags--Wall%20--Wextra%20--Werror-critical?style=for-the-badge" alt="-Wall -Wextra -Werror"/>
 </p>
 
@@ -113,8 +113,22 @@ Scalar converter · Serializer · Identify
 </td>
     <td width="50%" valign="top">
 
-### 🔜 cpp07 – cpp09
-**Templates, containers & the STL**
+### 🧩 [cpp07](cpp07/README.md)
+**Templates**
+
+swap / min / max · Iter · Array
+
+`template` `typename T` `instantiation` `new[]`
+
+<sub>👉 [Read the explanations](cpp07/README.md)</sub>
+
+</td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+
+### 🔜 cpp08 – cpp09
+**Containers, iterators & the STL**
 
 <sub>Coming soon…</sub>
 
@@ -135,7 +149,7 @@ Scalar converter · Serializer · Identify
 | **04** | Subtype polymorphism, abstract classes, interfaces | ✅ |
 | **05** | Repetition and exceptions | ✅ |
 | **06** | C++ casts | ✅ |
-| **07** | Templates | 🔜 |
+| **07** | Templates | ✅ |
 | **08** | Templated containers, iterators, algorithms | 🔜 |
 | **09** | STL | 🔜 |
 
@@ -151,8 +165,9 @@ flowchart LR
     D --> E(["🐾 cpp04<br/>polymorphism"])
     E --> F(["🏛️ cpp05<br/>exceptions"])
     E --> G(["🔄 cpp06<br/>casts"])
-    F -.-> H(["🔜 cpp07–09<br/>templates & STL"])
-    G -.-> H
+    F --> H(["🧩 cpp07<br/>templates"])
+    G --> H
+    H -.-> I(["🔜 cpp08–09<br/>containers & STL"])
 ```
 
 ---
@@ -197,7 +212,7 @@ cpp_modules/
 │   └── ex02/
 ├── cpp01/
 │   └── ...
-└── cpp06/
+└── cpp07/
 ```
 
 </details>
