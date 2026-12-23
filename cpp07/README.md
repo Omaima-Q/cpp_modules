@@ -49,9 +49,9 @@ A template is **not** a function or a class. It's the **mould** the compiler use
 
 ```mermaid
 flowchart LR
-    T["🍪 <b>The template</b><br/>template &lt;typename T&gt;<br/>void swap(T &a, T &b)"]
-    T -- "T = int" --> A["swap&lt;int&gt;<br/>(int &a, int &b)"]
-    T -- "T = std::string" --> B["swap&lt;std::string&gt;<br/>(std::string &a, std::string &b)"]
+    T["🍪 <b>The template</b><br/>template ‹typename T›<br/>void swap(T &a, T &b)"]
+    T -- "T = int" --> A["swap‹int›<br/>(int &a, int &b)"]
+    T -- "T = std::string" --> B["swap‹std::string›<br/>(std::string &a, std::string &b)"]
     T -. "never used with float" .-> C["nothing is generated"]
 ```
 
@@ -265,8 +265,8 @@ void swap(T &a, T &b) { T tmp = a; a = b; b = tmp; }
 flowchart TD
     A["::swap(a, b);"] --> B{"What type are a and b?"}
     B -- "both int" --> C["T = int"]
-    C --> D{"Does swap&lt;int&gt;<br/>already exist?"}
-    D -- no --> E["Generate swap&lt;int&gt;"] --> F["Call it"]
+    C --> D{"Does swap‹int›<br/>already exist?"}
+    D -- no --> E["Generate swap‹int›"] --> F["Call it"]
     D -- yes --> F
     B -- "two different types" --> G["❌ compile error<br/>T can't be two types at once"]
 ```
@@ -323,8 +323,8 @@ Each `.cpp` file is compiled **alone**. To make a cookie, the compiler must see 
 ```mermaid
 flowchart LR
     subgraph bad["❌ template body in a .cpp"]
-        A1["main.cpp<br/>needs id&lt;int&gt;"] --> L1["linker"]
-        A2["id.cpp<br/>has the mould,<br/>no one orders id&lt;int&gt;"] --> L1
+        A1["main.cpp<br/>needs id‹int›"] --> L1["linker"]
+        A2["id.cpp<br/>has the mould,<br/>no one orders id‹int›"] --> L1
         L1 --> E1["undefined reference"]
     end
     subgraph good["✅ template body in the header"]
