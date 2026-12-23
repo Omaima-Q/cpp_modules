@@ -354,14 +354,23 @@ The empty `()` asks for **value-initialization**: numbers become `0`, pointers b
 If you don't write a copy constructor, the compiler copies the members one by one, **including the pointer**:
 
 ```
- ❌ SHALLOW: only the pointer is copied        ✅ DEEP: the elements are copied
+ ❌ SHALLOW: only the pointer is copied, both share the same memory
 
- a ┌─────────┐                                 a ┌─────────┐     ┌───┬───┬───┐
-   │ _data ●─┼──┐    ┌───┬───┬───┐               │ _data ●─┼───► │ 1 │ 2 │ 3 │
-   └─────────┘  ├──► │ 1 │ 2 │ 3 │               └─────────┘     └───┴───┴───┘
- b ┌─────────┐  │    └───┴───┴───┘             b ┌─────────┐     ┌───┬───┬───┐
-   │ _data ●─┼──┘                                │ _data ●─┼───► │ 1 │ 2 │ 3 │
-   └─────────┘                                   └─────────┘     └───┴───┴───┘
+   a ┌─────────┐
+     │ _data ●─┼──┐    ┌───┬───┬───┐
+     └─────────┘  ├──► │ 1 │ 2 │ 3 │
+   b ┌─────────┐  │    └───┴───┴───┘
+     │ _data ●─┼──┘
+     └─────────┘
+
+ ✅ DEEP: the elements are copied, each one has its own memory
+
+   a ┌─────────┐       ┌───┬───┬───┐
+     │ _data ●─┼─────► │ 1 │ 2 │ 3 │
+     └─────────┘       └───┴───┴───┘
+   b ┌─────────┐       ┌───┬───┬───┐
+     │ _data ●─┼─────► │ 1 │ 2 │ 3 │
+     └─────────┘       └───┴───┴───┘
 ```
 With a shallow copy, changing `a` changes `b` too, and both destructors `delete[]` the same memory: a **double free**.
 
