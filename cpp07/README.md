@@ -491,7 +491,7 @@ These two lines mean it **passed**: both invalid accesses were caught. If a valu
 | :--- | :--- |
 | `make SRCS=main_subject.cpp re` | build the subject's test |
 | `make re` | go back to the normal `main.cpp` |
-| `make SRCS=main_subject.cpp fclean` | also remove `main_subject.o`, which a plain `make fclean` leaves behind |
+| `make fclean && make SRCS=main_subject.cpp fclean` | clean everything: each `fclean` only removes the `.o` of its own `SRCS` |
 
 ⚠️ Both tests build a program with the **same name**, `array`. Use `re` when you switch, so you don't run the old one by mistake.
 
