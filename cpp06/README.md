@@ -337,7 +337,7 @@ cd cpp06/ex02 && make && ./identify
   <tr>
     <td align="left" width="33%"><a href="../cpp05/README.md">⬅ cpp05</a></td>
     <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
-    <td align="right" width="33%">&nbsp;</td>
+    <td align="right" width="33%"><a href="../cpp07/README.md">cpp07 ➡</a></td>
   </tr>
 </table>
 
