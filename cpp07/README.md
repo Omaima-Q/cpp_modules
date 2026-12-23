@@ -237,7 +237,7 @@ index -1: exception: Array: index out of bounds
 ...
 ```
 
-`main_subject.cpp` is a second test: 750 random values compared against a plain array. To run it, use `make SRCS=main_subject.cpp re && ./array`.
+`main_subject.cpp` is a second test: 750 random values compared against a plain array. See [how to compile it](#-the-second-test-main_subjectcpp).
 
 ---
 
@@ -469,6 +469,31 @@ cd cpp07/ex00 && make && ./whatever
 cd cpp07/ex01 && make && ./iter
 cd cpp07/ex02 && make && ./array
 ```
+
+### 🧪 The second test: `main_subject.cpp`
+
+The Makefile compiles `main.cpp` by default. To use `main_subject.cpp` instead, give `make` another value for `SRCS`. The Makefile itself doesn't change:
+
+```bash
+cd cpp07/ex02
+make SRCS=main_subject.cpp re     # build with main_subject.cpp
+./array                           # run it
+```
+
+Expected output:
+```
+Array: index out of bounds        ← numbers[-2]
+Array: index out of bounds        ← numbers[MAX_VAL]
+```
+These two lines mean it **passed**: both invalid accesses were caught. If a value were copied wrongly, it would print `didn't save the same value!!`.
+
+| Command | What it does |
+| :--- | :--- |
+| `make SRCS=main_subject.cpp re` | build the subject's test |
+| `make re` | go back to the normal `main.cpp` |
+| `make SRCS=main_subject.cpp fclean` | also remove `main_subject.o`, which a plain `make fclean` leaves behind |
+
+⚠️ Both tests build a program with the **same name**, `array`. Use `re` when you switch, so you don't run the old one by mistake.
 
 Check for leaks on macOS:
 ```bash
