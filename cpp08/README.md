@@ -569,7 +569,7 @@ leaks --atExit -- ./ex02
   <tr>
     <td align="left" width="33%"><a href="../cpp07/README.md">⬅ cpp07</a></td>
     <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
-    <td align="right" width="33%">&nbsp;</td>
+    <td align="right" width="33%"><a href="../cpp09/README.md">cpp09 ➡</a></td>
   </tr>
 </table>
 
