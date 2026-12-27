@@ -508,7 +508,7 @@ leaks --atExit -- ./array
   <tr>
     <td align="left" width="33%"><a href="../cpp06/README.md">⬅ cpp06</a></td>
     <td align="center" width="33%"><a href="../README.md">🏠 All modules</a></td>
-    <td align="right" width="33%">&nbsp;</td>
+    <td align="right" width="33%"><a href="../cpp08/README.md">cpp08 ➡</a></td>
   </tr>
 </table>
 

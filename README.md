@@ -7,7 +7,7 @@
 <p>
   <img src="https://img.shields.io/badge/C%2B%2B-98-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++98"/>
   <img src="https://img.shields.io/badge/42-Abu%20Dhabi-000000?style=for-the-badge&logo=42&logoColor=white" alt="42 Abu Dhabi"/>
-  <img src="https://img.shields.io/badge/modules-8%20%2F%2010-2ea44f?style=for-the-badge" alt="Modules 8/10"/>
+  <img src="https://img.shields.io/badge/modules-9%20%2F%2010-2ea44f?style=for-the-badge" alt="Modules 9/10"/>
   <img src="https://img.shields.io/badge/flags--Wall%20--Wextra%20--Werror-critical?style=for-the-badge" alt="-Wall -Wextra -Werror"/>
 </p>
 
@@ -125,10 +125,22 @@ swap / min / max · Iter · Array
 </td>
   </tr>
   <tr>
-    <td colspan="2" valign="top">
+    <td width="50%" valign="top">
 
-### 🔜 cpp08 – cpp09
-**Containers, iterators & the STL**
+### 📦 [cpp08](cpp08/README.md)
+**Containers, iterators & algorithms**
+
+Easy find · Span · MutantStack
+
+`std::vector` `iterator` `std::sort` `std::stack`
+
+<sub>👉 [Read the explanations](cpp08/README.md)</sub>
+
+</td>
+    <td width="50%" valign="top">
+
+### 🔜 cpp09
+**The STL**
 
 <sub>Coming soon…</sub>
 
@@ -150,7 +162,7 @@ swap / min / max · Iter · Array
 | **05** | Repetition and exceptions | ✅ |
 | **06** | C++ casts | ✅ |
 | **07** | Templates | ✅ |
-| **08** | Templated containers, iterators, algorithms | 🔜 |
+| **08** | Templated containers, iterators, algorithms | ✅ |
 | **09** | STL | 🔜 |
 
 ---
@@ -167,7 +179,8 @@ flowchart LR
     E --> G(["🔄 cpp06<br/>casts"])
     F --> H(["🧩 cpp07<br/>templates"])
     G --> H
-    H -.-> I(["🔜 cpp08–09<br/>containers & STL"])
+    H --> I(["📦 cpp08<br/>containers"])
+    I -.-> J(["🔜 cpp09<br/>STL"])
 ```
 
 ---
@@ -212,7 +225,7 @@ cpp_modules/
 │   └── ex02/
 ├── cpp01/
 │   └── ...
-└── cpp07/
+└── cpp08/
 ```
 
 </details>
