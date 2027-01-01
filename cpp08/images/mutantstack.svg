@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 442" width="760" height="442" role="img" aria-labelledby="t d">
+<title id="t">MutantStack, step by step</title>
+<desc id="d">push 5, push 17, pop, push 3, push 5, push 737, push 0. Then the iterator goes from the bottom to the top and prints 5, 3, 5, 737, 0.</desc>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+@keyframes k1{0.00%{opacity:0}2.00%{opacity:0}2.75%{opacity:1}7.50%{opacity:1}8.25%{opacity:0}100.00%{opacity:0}}.a1{opacity:0;animation:k1 20.0s linear infinite}
+@keyframes k2{0.00%{opacity:0}8.25%{opacity:0}9.00%{opacity:1}13.75%{opacity:1}14.50%{opacity:0}100.00%{opacity:0}}.a2{opacity:0;animation:k2 20.0s linear infinite}
+@keyframes k3{0.00%{opacity:0}14.50%{opacity:0}15.25%{opacity:1}20.00%{opacity:1}20.75%{opacity:0}100.00%{opacity:0}}.a3{opacity:0;animation:k3 20.0s linear infinite}
+@keyframes k4{0.00%{opacity:0}20.75%{opacity:0}21.50%{opacity:1}26.25%{opacity:1}27.00%{opacity:0}100.00%{opacity:0}}.a4{opacity:0;animation:k4 20.0s linear infinite}
+@keyframes k5{0.00%{opacity:0}27.00%{opacity:0}27.75%{opacity:1}32.50%{opacity:1}33.25%{opacity:0}100.00%{opacity:0}}.a5{opacity:0;animation:k5 20.0s linear infinite}
+@keyframes k6{0.00%{opacity:0}33.25%{opacity:0}34.00%{opacity:1}38.75%{opacity:1}39.50%{opacity:0}100.00%{opacity:0}}.a6{opacity:0;animation:k6 20.0s linear infinite}
+@keyframes k7{0.00%{opacity:0}39.50%{opacity:0}40.25%{opacity:1}45.00%{opacity:1}45.75%{opacity:0}100.00%{opacity:0}}.a7{opacity:0;animation:k7 20.0s linear infinite}
+@keyframes k8{0.00%{opacity:0}45.75%{opacity:0}46.50%{opacity:1}76.75%{opacity:1}77.50%{opacity:0}100.00%{opacity:0}}.a8{opacity:0;animation:k8 20.0s linear infinite}
+@keyframes k9{0.00%{opacity:0}77.50%{opacity:0}78.25%{opacity:1}100.00%{opacity:1}}.a9{opacity:1;animation:k9 20.0s linear infinite}
+@keyframes k10{0.00%{opacity:0;transform:translateY(-34px)}8.25%{opacity:0;transform:translateY(-34px)}10.00%{opacity:1;transform:translateY(0px)}15.75%{opacity:1;transform:translateY(0px)}17.50%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a10{opacity:0;animation:k10 20.0s linear infinite}
+@keyframes k11{0.00%{opacity:0;transform:translateY(-34px)}2.00%{opacity:0;transform:translateY(-34px)}3.75%{opacity:1;transform:translateY(0px)}98.00%{opacity:1;transform:translateY(0px)}99.75%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a11{opacity:1;animation:k11 20.0s linear infinite}
+@keyframes k12{0.00%{opacity:0;transform:translateY(-34px)}20.75%{opacity:0;transform:translateY(-34px)}22.50%{opacity:1;transform:translateY(0px)}98.00%{opacity:1;transform:translateY(0px)}99.75%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a12{opacity:1;animation:k12 20.0s linear infinite}
+@keyframes k13{0.00%{opacity:0;transform:translateY(-34px)}27.00%{opacity:0;transform:translateY(-34px)}28.75%{opacity:1;transform:translateY(0px)}98.00%{opacity:1;transform:translateY(0px)}99.75%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a13{opacity:1;animation:k13 20.0s linear infinite}
+@keyframes k14{0.00%{opacity:0;transform:translateY(-34px)}33.25%{opacity:0;transform:translateY(-34px)}35.00%{opacity:1;transform:translateY(0px)}98.00%{opacity:1;transform:translateY(0px)}99.75%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a14{opacity:1;animation:k14 20.0s linear infinite}
+@keyframes k15{0.00%{opacity:0;transform:translateY(-34px)}39.50%{opacity:0;transform:translateY(-34px)}41.25%{opacity:1;transform:translateY(0px)}98.00%{opacity:1;transform:translateY(0px)}99.75%{opacity:0;transform:translateY(-34px)}100.00%{opacity:0;transform:translateY(-34px)}}.a15{opacity:1;animation:k15 20.0s linear infinite}
+@keyframes k16{0.000%{transform:translate(0px,0px)}2.000%{transform:translate(0px,0px)}3.500%{transform:translate(0px,0px)}8.250%{transform:translate(0px,0px)}9.750%{transform:translate(0px,-52px)}17.500%{transform:translate(0px,-52px)}19.000%{transform:translate(0px,0px)}20.750%{transform:translate(0px,0px)}22.250%{transform:translate(0px,-52px)}27.000%{transform:translate(0px,-52px)}28.500%{transform:translate(0px,-104px)}33.250%{transform:translate(0px,-104px)}34.750%{transform:translate(0px,-156px)}39.500%{transform:translate(0px,-156px)}41.000%{transform:translate(0px,-208px)}100.000%{transform:translate(0px,-208px)}}.a16{transform:translate(0px,-208px);animation:k16 20.0s ease-in-out infinite}
+@keyframes k17{0.00%{opacity:0}2.00%{opacity:0}2.75%{opacity:1}100.00%{opacity:1}}.a17{opacity:1;animation:k17 20.0s linear infinite}
+@keyframes k18{0.000%{transform:translate(0px,0px)}46.250%{transform:translate(0px,0px)}52.500%{transform:translate(0px,0px)}54.000%{transform:translate(0px,-52px)}58.750%{transform:translate(0px,-52px)}60.250%{transform:translate(0px,-104px)}65.000%{transform:translate(0px,-104px)}66.500%{transform:translate(0px,-156px)}71.250%{transform:translate(0px,-156px)}72.750%{transform:translate(0px,-208px)}77.500%{transform:translate(0px,-208px)}79.000%{transform:translate(0px,-260px)}100.000%{transform:translate(0px,-260px)}}.a18{transform:translate(0px,-260px);animation:k18 20.0s ease-in-out infinite}
+@keyframes k19{0.00%{opacity:0}46.25%{opacity:0}47.00%{opacity:1}100.00%{opacity:1}}.a19{opacity:1;animation:k19 20.0s linear infinite}
+@keyframes k20{0.00%{opacity:0}46.25%{opacity:0}47.00%{opacity:1}100.00%{opacity:1}}.a20{opacity:1;animation:k20 20.0s linear infinite}
+@keyframes k21{0.00%{opacity:0}46.25%{opacity:0}47.00%{opacity:1}51.75%{opacity:1}52.50%{opacity:0}100.00%{opacity:0}}.a21{opacity:0;animation:k21 20.0s linear infinite}
+@keyframes k22{0.00%{opacity:0}52.50%{opacity:0}53.25%{opacity:1}58.00%{opacity:1}58.75%{opacity:0}100.00%{opacity:0}}.a22{opacity:0;animation:k22 20.0s linear infinite}
+@keyframes k23{0.00%{opacity:0}58.75%{opacity:0}59.50%{opacity:1}64.25%{opacity:1}65.00%{opacity:0}100.00%{opacity:0}}.a23{opacity:0;animation:k23 20.0s linear infinite}
+@keyframes k24{0.00%{opacity:0}65.00%{opacity:0}65.75%{opacity:1}70.50%{opacity:1}71.25%{opacity:0}100.00%{opacity:0}}.a24{opacity:0;animation:k24 20.0s linear infinite}
+@keyframes k25{0.00%{opacity:0}71.25%{opacity:0}72.00%{opacity:1}76.75%{opacity:1}77.50%{opacity:0}100.00%{opacity:0}}.a25{opacity:0;animation:k25 20.0s linear infinite}
+@keyframes k26{0.00%{opacity:0}47.75%{opacity:0}48.50%{opacity:1}100.00%{opacity:1}}.a26{opacity:1;animation:k26 20.0s linear infinite}
+@keyframes k27{0.00%{opacity:0}54.00%{opacity:0}54.75%{opacity:1}100.00%{opacity:1}}.a27{opacity:1;animation:k27 20.0s linear infinite}
+@keyframes k28{0.00%{opacity:0}60.25%{opacity:0}61.00%{opacity:1}100.00%{opacity:1}}.a28{opacity:1;animation:k28 20.0s linear infinite}
+@keyframes k29{0.00%{opacity:0}66.50%{opacity:0}67.25%{opacity:1}100.00%{opacity:1}}.a29{opacity:1;animation:k29 20.0s linear infinite}
+@keyframes k30{0.00%{opacity:0}72.75%{opacity:0}73.50%{opacity:1}100.00%{opacity:1}}.a30{opacity:1;animation:k30 20.0s linear infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="1" y="1" width="758" height="440" rx="14" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+<path d="M156 96V394H334V96" fill="none" stroke="#6e7681" stroke-width="3" stroke-linecap="round"/>
+<g class="a1"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(5)</text></g>
+<g class="a2"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(17)</text></g>
+<g class="a3"><text class="m" x="380.0" y="48" font-size="24" fill="#f85149" text-anchor="middle" font-weight="700">mstack.pop()</text></g>
+<g class="a4"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(3)</text></g>
+<g class="a5"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(5)</text></g>
+<g class="a6"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(737)</text></g>
+<g class="a7"><text class="m" x="380.0" y="48" font-size="24" fill="#3fb950" text-anchor="middle" font-weight="700">mstack.push(0)</text></g>
+<g class="a8"><text class="m" x="380.0" y="48" font-size="24" fill="#58a6ff" text-anchor="middle" font-weight="700">while (it != mstack.end())</text></g>
+<g class="a9"><text class="m" x="380.0" y="48" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">it == end(): the loop stops</text></g>
+<g class="a10"><rect x="170" y="284" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="316" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">17</text></g>
+<g class="a11"><rect x="170" y="336" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="368" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">5</text></g>
+<g class="a12"><rect x="170" y="284" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="316" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">3</text></g>
+<g class="a13"><rect x="170" y="232" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="264" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">5</text></g>
+<g class="a14"><rect x="170" y="180" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="212" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">737</text></g>
+<g class="a15"><rect x="170" y="128" width="150" height="46" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/><text class="m" x="245.0" y="160" font-size="24" fill="#e6edf3" text-anchor="middle" font-weight="700">0</text></g>
+<g class="a17"><g class="a16"><text class="m" x="144" y="366" font-size="18" fill="#ff922b" text-anchor="end" font-weight="700">top() ▶</text></g></g>
+<g class="a19"><g class="a18"><text class="m" x="346" y="366" font-size="20" fill="#58a6ff" text-anchor="start" font-weight="700">◀ it</text></g></g>
+<g class="a20"><text class="m" x="245.0" y="106" font-size="18" fill="#9da7b3" text-anchor="middle" font-weight="700">end()</text></g>
+<g class="a21"><rect x="170" y="336" width="150" height="46" rx="8" fill="none" stroke="#58a6ff" stroke-width="2.5"/></g>
+<g class="a22"><rect x="170" y="284" width="150" height="46" rx="8" fill="none" stroke="#58a6ff" stroke-width="2.5"/></g>
+<g class="a23"><rect x="170" y="232" width="150" height="46" rx="8" fill="none" stroke="#58a6ff" stroke-width="2.5"/></g>
+<g class="a24"><rect x="170" y="180" width="150" height="46" rx="8" fill="none" stroke="#58a6ff" stroke-width="2.5"/></g>
+<g class="a25"><rect x="170" y="128" width="150" height="46" rx="8" fill="none" stroke="#58a6ff" stroke-width="2.5"/></g>
+<rect x="480" y="96" width="210" height="298" rx="8" fill="#161b22" stroke="#484f58" stroke-width="2.5"/>
+<text class="m" x="585" y="128" font-size="18" fill="#9da7b3" text-anchor="middle" font-weight="700">cout &lt;&lt; *it</text>
+<g class="a26"><text class="m" x="585" y="172" font-size="26" fill="#3fb950" text-anchor="middle" font-weight="700">5</text></g>
+<g class="a27"><text class="m" x="585" y="218" font-size="26" fill="#3fb950" text-anchor="middle" font-weight="700">3</text></g>
+<g class="a28"><text class="m" x="585" y="264" font-size="26" fill="#3fb950" text-anchor="middle" font-weight="700">5</text></g>
+<g class="a29"><text class="m" x="585" y="310" font-size="26" fill="#3fb950" text-anchor="middle" font-weight="700">737</text></g>
+<g class="a30"><text class="m" x="585" y="356" font-size="26" fill="#3fb950" text-anchor="middle" font-weight="700">0</text></g>
+<text class="m" x="380.0" y="424" font-size="16" fill="#9da7b3" text-anchor="middle" font-weight="400">from the bottom (begin) to the top</text>
+</svg>

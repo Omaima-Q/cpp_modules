@@ -26,7 +26,7 @@
 
 <div align="center">
 
-**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🎓 Evaluation](#-evaluation-questions)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
+**[📂 Exercises](#-exercises-at-a-glance)** &nbsp;•&nbsp; **[📖 Words](#-words-to-know)** &nbsp;•&nbsp; **[📘 Concepts](#-concepts-explained)** &nbsp;•&nbsp; **[🎓 Evaluation](#-evaluation-questions)** &nbsp;•&nbsp; **[🚀 Compile & Run](#-how-to-compile--run)**
 
 </div>
 
@@ -65,6 +65,30 @@ numbers.size();                  // it knows how many elements it has
 | **Adaptors** | `stack`, `queue`, `priority_queue` | A wrapper around another container, without iterators |
 
 The first two families give you `begin()` and `end()`. `easyfind` uses them to search, and the subject only asks it to handle the **sequence** containers. To choose between them, see [Which container is which?](#1-which-container-is-which)
+
+---
+
+### 📖 Words to know
+
+| Word | Meaning | Seen in |
+| :--- | :--- | :---: |
+| **STL** | *Standard Template Library*: the ready-made containers, iterators and algorithms of C++ | all |
+| **Template** | A model of a function or a class. The compiler fills in the type (see [cpp07](../cpp07/README.md)) | all |
+| **Element** | One object stored in a container | all |
+| **Iterator** | An object that points to one element and can move to the next | all |
+| **Algorithm** | A ready-made function that works on a range, such as `std::find` or `std::sort` | all |
+| **Range** | The elements from `first` up to `last`, without `last` itself: `[first, last)` | all |
+| **Reference** (`&`) | Another name for an existing object, not a copy | ex00 |
+| **Exception** | An error sent with `throw` and received with `catch` (see [cpp05](../cpp05/README.md)) | ex00, ex01 |
+| **`typename`** | Tells the compiler "what follows is a type" | ex00, ex02 |
+| **Span** | The distance between two numbers: bigger − smaller | ex01 |
+| **Overflow** | A result too big for its type, such as a distance that doesn't fit in an `int` | ex01 |
+| **Stack** | A pile where the last element in is the first one out (**LIFO**: *Last In, First Out*) | ex02 |
+| **Container adaptor** | A class that wraps a container and shows only a few of its functions | ex02 |
+| **Inheritance** | A class that receives the members of another class | ex02 |
+| **`protected`** | Hidden from the outside, but visible to the classes that inherit | ex02 |
+| **`typedef`** | Gives a short name to a long type | ex02 |
+| **Undefined behaviour** | Code with no guaranteed result: it may crash, or seem to work | ex02 |
 
 ---
 
@@ -185,6 +209,12 @@ Both span functions throw if there are fewer than 2 numbers, because a distance 
 
 With `6 3 17 9 11`:
 
+<div align="center">
+  <img src="images/longest-span.svg" width="760" alt="Animation: min_element finds 3, max_element finds 17, and the longest span is 17 - 3 = 14."/>
+</div>
+
+The same numbers on a line:
+
 ```
    0     3        6        9     11                17
    ├─────●────────●────────●─────●─────────────────●──►
@@ -198,6 +228,10 @@ The numbers in the middle can't change the answer, so there's **no need to sort*
 ### 🔍 `shortestSpan`: sort first, then compare the neighbours
 
 The two **closest** numbers could be anywhere, so we put them side by side:
+
+<div align="center">
+  <img src="images/shortest-span.svg" width="760" alt="Animation: a copy of the numbers is sorted into 3, 6, 9, 11, 17, then the neighbours are compared. The shortest span is 11 - 9 = 2."/>
+</div>
 
 ```
  stored            6     3     17    9     11
@@ -287,6 +321,12 @@ A `std::stack` is a pile of plates 🍽️: you add on top, you take from the to
 ```
 
 There's no `begin()` and no `end()`, so you can't loop over it. `MutantStack` adds them.
+
+**🎬 Watch it work**, with the numbers of the subject's test:
+
+<div align="center">
+  <img src="images/mutantstack.svg" width="760" alt="Animation: numbers are pushed and popped at the top of the stack, then an iterator goes from the bottom to the top and prints 5, 3, 5, 737, 0."/>
+</div>
 
 ### 🕵️ The secret: a stack is only a wrapper
 
