@@ -44,6 +44,30 @@ All three exercises compile with `c++ -Wall -Wextra -Werror -std=c++98`.
 
 ---
 
+### 📦 What is a container?
+
+A **container** is an object that **stores a group of other objects** and manages their memory for you: no `new[]`, no `delete[]`, and it grows when you add elements.
+
+Every STL container is a **class template**, so you choose the type of the elements between `< >`:
+
+```cpp
+std::vector<int> numbers;        // a container of ints
+std::list<std::string> names;    // a container of strings
+
+numbers.push_back(42);           // it grows by itself
+numbers.size();                  // it knows how many elements it has
+```
+
+| Family | Containers (C++98) | In one sentence |
+| :--- | :--- | :--- |
+| **Sequence** | `vector`, `list`, `deque` | You decide the order of the elements |
+| **Associative** | `set`, `map`, `multiset`, `multimap` | Always sorted by key |
+| **Adaptors** | `stack`, `queue`, `priority_queue` | A wrapper around another container, without iterators |
+
+The first two families give you `begin()` and `end()`. `easyfind` uses them to search, and the subject only asks it to handle the **sequence** containers. To choose between them, see [Which container is which?](#1-which-container-is-which)
+
+---
+
 ### 💡 Key Concept: containers, iterators and algorithms
 
 The STL has three parts, and the **iterator** is the bridge between the other two:
@@ -79,6 +103,12 @@ typename T::iterator easyfind(T &container, int value)
 	return it;
 }
 ```
+
+**🎬 Watch it search:** first for `10`, then for `99`.
+
+<div align="center">
+  <img src="images/easyfind.svg" width="760" alt="Animation: looking for 10, the iterator stops at index 1. Looking for 99, it reaches end() and easyfind throws an exception."/>
+</div>
 
 **Searching for `10`, step by step:**
 
